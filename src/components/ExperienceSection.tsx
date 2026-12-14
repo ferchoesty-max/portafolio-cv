@@ -22,7 +22,7 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
         </div>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-7">
+          <div className="min-w-0 space-y-6 lg:col-span-7">
             <div className="flex items-center gap-2 text-sm font-bold text-zinc-950">
               <Briefcase className="h-4 w-4 text-blue-600" aria-hidden="true" />
               <h3>{UI_COPY.experience.workTitle[locale]}</h3>
@@ -109,7 +109,7 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
             </div>
           </div>
 
-          <div className="space-y-6 lg:col-span-5">
+          <div className="min-w-0 space-y-6 lg:col-span-5">
             <div>
               <div className="flex items-center gap-2 text-sm font-bold text-zinc-950">
                 <GraduationCap className="h-4 w-4 text-blue-600" aria-hidden="true" />

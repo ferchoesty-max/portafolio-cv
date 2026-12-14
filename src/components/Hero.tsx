@@ -26,12 +26,12 @@ export function Hero({ locale }: HeroProps) {
   return (
     <section id="inicio" className="bg-editorial-dots border-b border-[var(--border)] py-12 sm:py-20">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-900"
+            className="inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold leading-snug text-emerald-900"
           >
             <span className="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true" />
             <span>{PROFILE.availability[locale]}</span>
@@ -145,7 +145,7 @@ export function Hero({ locale }: HeroProps) {
           initial={{ opacity: 0, scale: 0.98, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-5"
+          className="min-w-0 lg:col-span-5"
         >
           <LiveArchitectureCard locale={locale} />
         </motion.aside>

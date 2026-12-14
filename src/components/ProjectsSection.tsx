@@ -87,10 +87,10 @@ function FeaturedLabControlCard({
   return (
     <article
       onMouseMove={handleMouseMove}
-      className="spotlight-card bg-obsidian-grid overflow-hidden rounded-3xl border border-slate-800 bg-[#0b0d12] p-6 text-slate-100 shadow-lg lg:col-span-2 lg:p-8"
+      className="spotlight-card bg-obsidian-grid w-full min-w-0 overflow-hidden rounded-3xl border border-slate-800 bg-[#0b0d12] p-5 text-slate-100 shadow-lg sm:p-6 lg:col-span-2 lg:p-8"
     >
       <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="font-mono-tech rounded-md bg-blue-500/15 px-2.5 py-1 text-[11px] font-semibold tracking-wider text-blue-300">
               {UI_COPY.projects.featuredTag[locale]}
@@ -180,7 +180,7 @@ function FeaturedLabControlCard({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-[#131720] p-4 lg:col-span-5">
+        <div className="min-w-0 rounded-2xl border border-slate-800 bg-[#131720] p-4 lg:col-span-5">
           <div className="flex flex-wrap gap-1 rounded-xl border border-slate-800 bg-slate-950/70 p-1">
             {(Object.keys(FEATURED_TABS) as FeaturedTab[]).map((key) => {
               const active = tab === key;
@@ -256,7 +256,7 @@ function StandardProjectCard({
   const statusLabel = UI_COPY.projects.statusLabels[project.status][locale];
 
   return (
-    <article className="tactile-press group flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-white p-6 shadow-2xs hover:border-blue-300 hover:shadow-md">
+    <article className="tactile-press group flex min-w-0 flex-col justify-between rounded-2xl border border-[var(--border)] bg-white p-5 shadow-2xs hover:border-blue-300 hover:shadow-md sm:p-6">
       <div>
         <div className="flex items-center justify-between gap-2">
           <span

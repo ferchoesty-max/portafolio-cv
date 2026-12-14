@@ -26,7 +26,7 @@ export function ContactFooter({ locale }: ContactFooterProps) {
     <footer id="contacto" className="border-t border-slate-800 bg-[#0b0d12] py-16 text-slate-100">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <p className="font-mono-tech text-xs font-semibold tracking-wider text-blue-400">
               {UI_COPY.contact.eyebrow[locale]}
             </p>
@@ -38,7 +38,7 @@ export function ContactFooter({ locale }: ContactFooterProps) {
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 lg:col-span-5 lg:items-end">
+          <div className="flex min-w-0 flex-col gap-3 lg:col-span-5 lg:items-end">
             <div className="flex flex-wrap gap-2.5">
               <button
                 type="button"

@@ -128,7 +128,7 @@ export function LiveArchitectureCard({ locale }: { locale: Locale }) {
   return (
     <div
       onMouseMove={handleMouseMove}
-      className="spotlight-card bg-obsidian-grid overflow-hidden rounded-2xl border border-slate-800 bg-[#0b0d12] p-5 text-slate-100 shadow-xl sm:p-6"
+      className="spotlight-card bg-obsidian-grid w-full min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-[#0b0d12] p-4 text-slate-100 shadow-xl sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/90 pb-4">
         <div className="flex items-center gap-2">

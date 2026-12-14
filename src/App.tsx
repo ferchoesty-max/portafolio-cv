@@ -36,7 +36,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+    <div className="min-h-screen overflow-x-clip bg-[var(--bg)] text-[var(--ink)]">
       <ScrollProgress />
       <Navbar
         locale={locale}
