@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import App from '../App';
@@ -40,16 +40,19 @@ describe('Integridad de datos del portafolio', () => {
   });
 });
 
-describe('Interactividad y cambio de idioma en App', () => {
-  it('renderiza en español por defecto y cambia a ingles al pulsar EN', async () => {
+describe('Interactividad, iconos oficiales y overlays en App', () => {
+  it('renderiza iconos SVG oficiales locales de marcas reales', () => {
+    const { container } = render(<App />);
+    const officialIcons = container.querySelectorAll('img[src^="/icons/"]');
+    expect(officialIcons.length).toBeGreaterThan(15);
+  });
+
+  it('renderiza en español por defecto y cambia a ingles al pulsar el selector', async () => {
     const user = userEvent.setup();
     render(<App />);
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(PROFILE.fullName);
     expect(screen.getByRole('heading', { name: /Sistemas construidos y en evolución/i })).toBeInTheDocument();
-
-    const downloadHero = screen.getByRole('link', { name: /Descargar CV \(ES\)/i });
-    expect(downloadHero).toHaveAttribute('href', '/cv/CV_Fernando_Tolentino_ES.pdf');
 
     const toggleButtons = screen.getAllByRole('button', { name: /Switch language to English/i });
     const firstToggle = toggleButtons[0];
@@ -64,7 +67,20 @@ describe('Interactividad y cambio de idioma en App', () => {
     );
   });
 
-  it('filtra los proyectos por categoria y restaura al seleccionar Todos', async () => {
+  it('cambia entre pestañas de arquitectura en el diagrama del Hero', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(screen.getByText('Cliente QR + Admin')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('tab', { name: 'Cloud & APIs' }));
+    expect(await screen.findByText('Frontend Tipado')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('tab', { name: 'CI/CD & Testing' }));
+    expect(await screen.findByText('Suites Automatizadas')).toBeInTheDocument();
+  });
+
+  it('filtra proyectos por categoria y abre/cierra el modal de arquitectura', async () => {
     const user = userEvent.setup();
     render(<App />);
 
@@ -76,6 +92,36 @@ describe('Interactividad y cambio de idioma en App', () => {
 
     await user.click(screen.getByRole('button', { name: 'Todos' }));
     expect(screen.getByRole('heading', { name: 'GradeCloud' })).toBeInTheDocument();
+
+    const inspectButtons = screen.getAllByRole('button', { name: /Ver arquitectura/i });
+    expect(inspectButtons[0]).toBeDefined();
+    await user.click(inspectButtons[0]!);
+
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+  });
+
+  it('abre el Command Palette y filtra comandos', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const paletteButtons = screen.getAllByRole('button', { name: /Abrir buscador rápido/i });
+    expect(paletteButtons[0]).toBeDefined();
+    await user.click(paletteButtons[0]!);
+
+    const searchInput = await screen.findByPlaceholderText(/Buscar proyectos, CV PDF/i);
+    expect(searchInput).toBeInTheDocument();
+
+    await user.type(searchInput, 'GradeCloud');
+    expect(screen.getByText(/Proyectos · /i)).toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
+    await waitFor(() => {
+      expect(screen.queryByPlaceholderText(/Buscar proyectos, CV PDF/i)).not.toBeInTheDocument();
+    });
   });
 
   it('copia el correo al portapapeles y muestra confirmacion visual', async () => {

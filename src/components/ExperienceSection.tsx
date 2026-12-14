@@ -1,6 +1,7 @@
-import { Award, Briefcase, GraduationCap } from 'lucide-react';
+import { ArrowUpRight, Award, Briefcase, GraduationCap } from 'lucide-react';
 import { CERTIFICATIONS, EXPERIENCES, PROFILE } from '../data/profile';
 import { UI_COPY } from '../data/copy';
+import { TechIcon } from './TechIcon';
 import type { Locale } from '../types/portfolio';
 
 interface ExperienceSectionProps {
@@ -9,20 +10,20 @@ interface ExperienceSectionProps {
 
 export function ExperienceSection({ locale }: ExperienceSectionProps) {
   return (
-    <section id="trayectoria" className="border-y border-slate-200/80 bg-white py-16 sm:py-20">
+    <section id="trayectoria" className="border-y border-[var(--border)] bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div>
           <p className="font-mono-tech text-xs font-semibold tracking-wider text-blue-700">
             {UI_COPY.experience.eyebrow[locale]}
           </p>
-          <h2 className="font-display mt-2 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
+          <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
             {UI_COPY.experience.heading[locale]}
           </h2>
         </div>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-7">
-            <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
+            <div className="flex items-center gap-2 text-sm font-bold text-zinc-950">
               <Briefcase className="h-4 w-4 text-blue-600" aria-hidden="true" />
               <h3>{UI_COPY.experience.workTitle[locale]}</h3>
             </div>
@@ -31,25 +32,25 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
               {EXPERIENCES.map((exp) => (
                 <article
                   key={exp.id}
-                  className="rounded-2xl border border-slate-200 bg-slate-50/60 p-6"
+                  className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/70 p-6 transition-colors hover:border-zinc-300"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <h4 className="font-display text-lg font-bold text-slate-950">
+                      <h4 className="font-display text-lg font-bold text-zinc-950">
                         {exp.role[locale]}
                       </h4>
-                      <p className="text-sm font-medium text-blue-700">
+                      <p className="text-sm font-semibold text-blue-700">
                         {exp.organization[locale]}
                       </p>
                     </div>
-                    <span className="font-mono-tech rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700">
+                    <span className="font-mono-tech rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700">
                       {exp.period[locale]}
                     </span>
                   </div>
 
-                  <p className="mt-1 text-xs text-slate-500">{exp.location}</p>
+                  <p className="mt-1 text-xs text-zinc-500">{exp.location}</p>
 
-                  <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-700">
+                  <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-zinc-700">
                     {exp.bullets[locale].map((bullet) => (
                       <li key={bullet} className="flex items-start gap-2.5">
                         <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
@@ -60,51 +61,104 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
                 </article>
               ))}
             </div>
+
+            <div className="grid gap-4 pt-2 sm:grid-cols-2">
+              <a
+                href={PROFILE.cvFiles.es}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tactile-press group flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 hover:border-blue-300 hover:bg-white hover:shadow-xs"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-200 bg-white p-2">
+                    <TechIcon name="PDF" size={24} />
+                  </span>
+                  <div>
+                    <div className="text-sm font-bold text-zinc-950">
+                      {locale === 'es' ? 'Currículum (ES)' : 'Resume (Spanish)'}
+                    </div>
+                    <div className="font-mono-tech text-[11px] text-zinc-500">
+                      1 pág · ATS · LaTeX
+                    </div>
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-600" aria-hidden="true" />
+              </a>
+
+              <a
+                href={PROFILE.cvFiles.en}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tactile-press group flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 hover:border-blue-300 hover:bg-white hover:shadow-xs"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-200 bg-white p-2">
+                    <TechIcon name="PDF" size={24} />
+                  </span>
+                  <div>
+                    <div className="text-sm font-bold text-zinc-950">
+                      {locale === 'es' ? 'Currículum (EN)' : 'Resume (English)'}
+                    </div>
+                    <div className="font-mono-tech text-[11px] text-zinc-500">
+                      1 page · ATS · LaTeX
+                    </div>
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-600" aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           <div className="space-y-6 lg:col-span-5">
             <div>
-              <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
+              <div className="flex items-center gap-2 text-sm font-bold text-zinc-950">
                 <GraduationCap className="h-4 w-4 text-blue-600" aria-hidden="true" />
                 <h3>{UI_COPY.experience.educationTitle[locale]}</h3>
               </div>
 
-              <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50/60 p-6">
-                <span className="font-mono-tech inline-block rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-800">
+              <div className="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--bg)]/70 p-6">
+                <span className="font-mono-tech inline-block rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-800">
                   {PROFILE.education.period[locale]}
                 </span>
-                <h4 className="font-display mt-3 text-lg font-bold text-slate-950">
+                <h4 className="font-display mt-3 text-lg font-bold text-zinc-950">
                   {PROFILE.education.degree[locale]}
                 </h4>
-                <p className="mt-1 text-sm font-medium text-slate-800">
+                <p className="mt-1 text-sm font-medium text-zinc-800">
                   {PROFILE.education.institution[locale]}
                 </p>
-                <p className="mt-3 text-xs leading-relaxed text-slate-600">
+                <p className="mt-3 text-xs leading-relaxed text-zinc-600">
                   {PROFILE.education.coursework[locale]}
                 </p>
               </div>
             </div>
 
             <div>
-              <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
+              <div className="flex items-center gap-2 text-sm font-bold text-zinc-950">
                 <Award className="h-4 w-4 text-blue-600" aria-hidden="true" />
                 <h3>{UI_COPY.experience.certsTitle[locale]}</h3>
               </div>
 
-              <ul className="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-slate-50/60">
+              <ul className="mt-4 divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--bg)]/70">
                 {CERTIFICATIONS.map((cert) => (
                   <li key={cert.id} className="p-4">
                     <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <p className="text-sm font-semibold text-slate-900">
-                          {cert.title[locale]}
-                        </p>
-                        <p className="mt-0.5 text-xs text-slate-600">
-                          {cert.issuer}
-                          {cert.detail ? ` · ${cert.detail[locale]}` : ''}
-                        </p>
+                      <div className="flex items-start gap-2.5">
+                        {cert.id === 'aws-cloud' && (
+                          <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-zinc-200 bg-white p-1">
+                            <TechIcon name="AWS" size={14} />
+                          </span>
+                        )}
+                        <div>
+                          <p className="text-sm font-semibold text-zinc-950">
+                            {cert.title[locale]}
+                          </p>
+                          <p className="mt-0.5 text-xs text-zinc-600">
+                            {cert.issuer}
+                            {cert.detail ? ` · ${cert.detail[locale]}` : ''}
+                          </p>
+                        </div>
                       </div>
-                      <span className="font-mono-tech shrink-0 text-xs font-medium text-slate-500">
+                      <span className="font-mono-tech shrink-0 text-xs font-medium text-zinc-500">
                         {cert.date[locale]}
                       </span>
                     </div>

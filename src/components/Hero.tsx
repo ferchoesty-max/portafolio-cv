@@ -1,135 +1,154 @@
-import { ArrowDownRight, ArrowUpRight, FileDown, Github, Mail, MapPin, Terminal } from 'lucide-react';
+import { motion } from 'motion/react';
+import { ArrowDownRight, Mail, MapPin } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { UI_COPY } from '../data/copy';
+import { LiveArchitectureCard } from './LiveArchitectureCard';
+import { TechIcon } from './TechIcon';
 import type { Locale } from '../types/portfolio';
 
 interface HeroProps {
   locale: Locale;
 }
 
+const HERO_LOGOS = [
+  'TypeScript',
+  'React',
+  'Next.js',
+  'Node.js',
+  'Python',
+  'PostgreSQL',
+  'Supabase',
+  'Docker',
+  'Arch Linux'
+] as const;
+
 export function Hero({ locale }: HeroProps) {
   return (
-    <section id="inicio" className="bg-grid-editorial border-b border-slate-200/80 py-14 sm:py-20">
+    <section id="inicio" className="bg-editorial-dots border-b border-[var(--border)] py-12 sm:py-20">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         <div className="lg:col-span-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-900"
+          >
             <span className="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true" />
             <span>{PROFILE.availability[locale]}</span>
-          </div>
+          </motion.div>
 
-          <h1 className="font-display mt-5 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl sm:leading-[1.1]">
+          <motion.h1
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+            className="font-display mt-5 text-3xl font-bold tracking-tight text-zinc-950 sm:text-5xl sm:leading-[1.08]"
+          >
             {PROFILE.fullName}
-          </h1>
+          </motion.h1>
 
-          <p className="mt-4 text-lg font-semibold text-slate-800 sm:text-xl">
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-4 text-lg font-semibold text-zinc-800 sm:text-xl"
+          >
             {PROFILE.headline[locale]}
-          </p>
+          </motion.p>
 
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base"
+          >
             {PROFILE.summary[locale]}
-          </p>
+          </motion.p>
 
-          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-slate-600">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-5 flex flex-wrap items-center gap-4 text-sm text-zinc-600"
+          >
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-4 w-4 text-slate-500" aria-hidden="true" />
+              <MapPin className="h-4 w-4 text-zinc-500" aria-hidden="true" />
               {PROFILE.location[locale]}
             </span>
             <a
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-medium text-slate-700 transition-colors hover:text-blue-600"
+              className="inline-flex items-center gap-1.5 font-medium text-zinc-800 transition-colors hover:text-blue-600"
             >
-              <Github className="h-4 w-4" aria-hidden="true" />
-              github.com/{PROFILE.githubHandle}
+              <TechIcon name="GitHub" size={16} />
+              <span>github.com/{PROFILE.githubHandle}</span>
             </a>
             <a
               href={`mailto:${PROFILE.email}`}
-              className="inline-flex items-center gap-1.5 font-medium text-slate-700 transition-colors hover:text-blue-600"
+              className="inline-flex items-center gap-1.5 font-medium text-zinc-800 transition-colors hover:text-blue-600"
             >
-              <Mail className="h-4 w-4" aria-hidden="true" />
-              {PROFILE.email}
+              <Mail className="h-4 w-4 text-zinc-500" aria-hidden="true" />
+              <span>{PROFILE.email}</span>
             </a>
-          </div>
+          </motion.div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-7 flex flex-wrap items-center gap-3"
+          >
             <a
               href="#proyectos"
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-blue-700"
+              className="tactile-press group inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
             >
               <span>{UI_COPY.hero.viewProjects[locale]}</span>
-              <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowDownRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5" aria-hidden="true" />
             </a>
 
             <a
               href={PROFILE.cvFiles[locale]}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-800 transition-all duration-150 hover:-translate-y-0.5 hover:border-slate-400 hover:bg-slate-50"
+              className="tactile-press inline-flex min-h-[46px] items-center gap-2.5 rounded-xl border border-[var(--border-strong)] bg-white px-5 text-sm font-semibold text-zinc-900 shadow-xs hover:border-zinc-400"
             >
-              <FileDown className="h-4 w-4 text-blue-600" aria-hidden="true" />
+              <TechIcon name="PDF" size={18} />
               <span>{UI_COPY.hero.downloadCv[locale]}</span>
             </a>
-          </div>
-        </div>
+          </motion.div>
 
-        <aside className="lg:col-span-5">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-              <div className="flex items-center gap-2">
-                <Terminal className="h-4 w-4 text-blue-600" aria-hidden="true" />
-                <span className="font-mono-tech text-xs font-semibold tracking-wider text-slate-600">
-                  {UI_COPY.hero.snapshotLabel[locale]}
-                </span>
-              </div>
-              <span className="font-mono-tech rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
-                DICIS · UG
-              </span>
-            </div>
-
-            <div className="mt-5 grid grid-cols-2 gap-3.5">
-              {UI_COPY.hero.metrics.map((metric) => (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-8 border-t border-[var(--border)] pt-5"
+          >
+            <p className="font-mono-tech mb-3 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase">
+              {locale === 'es' ? 'Herramientas principales' : 'Core engineering stack'}
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              {HERO_LOGOS.map((tech) => (
                 <div
-                  key={metric.value}
-                  className="rounded-xl border border-slate-100 bg-slate-50/80 p-3.5"
+                  key={tech}
+                  title={tech}
+                  className="tactile-press inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border)] bg-white px-3 shadow-2xs hover:border-blue-300"
                 >
-                  <div className="font-display text-2xl font-extrabold text-slate-950">
-                    {metric.value}
-                  </div>
-                  <p className="mt-1 text-xs leading-snug text-slate-600">
-                    {metric.label[locale]}
-                  </p>
+                  <TechIcon name={tech} size={18} />
+                  <span className="text-xs font-medium text-zinc-800">{tech}</span>
                 </div>
               ))}
             </div>
+          </motion.div>
+        </div>
 
-            <div className="mt-5 rounded-xl border border-blue-100 bg-blue-50/70 p-4">
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
-                  <span className="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true" />
-                  {UI_COPY.hero.liveFlagship[locale]}
-                </span>
-                <span className="font-mono-tech text-[11px] font-medium text-slate-600">
-                  v1.0.0
-                </span>
-              </div>
-
-              <p className="mt-2 text-sm font-semibold text-slate-900">
-                LabControl UG · Render + Supabase
-              </p>
-
-              <a
-                href="https://labcontrol-ug-demo.onrender.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 transition-colors hover:text-blue-900"
-              >
-                <span>{UI_COPY.hero.openLiveDemo[locale]}</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        </aside>
+        <motion.aside
+          initial={{ opacity: 0, scale: 0.98, y: 16 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-5"
+        >
+          <LiveArchitectureCard locale={locale} />
+        </motion.aside>
       </div>
     </section>
   );

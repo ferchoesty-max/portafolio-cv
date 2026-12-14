@@ -1,71 +1,144 @@
-import { useState } from 'react';
-import { FileDown, Languages, Menu, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { motion } from 'motion/react';
+import { Menu, Search, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { UI_COPY } from '../data/copy';
+import { TechIcon } from './TechIcon';
 import type { Locale } from '../types/portfolio';
 
 interface NavbarProps {
   locale: Locale;
   onToggleLocale: () => void;
+  onOpenPalette: () => void;
 }
 
-export function Navbar({ locale, onToggleLocale }: NavbarProps) {
+const SECTION_IDS = ['proyectos', 'trayectoria', 'stack', 'contacto'] as const;
+
+export function Navbar({ locale, onToggleLocale, onOpenPalette }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('proyectos');
+
+  useEffect(() => {
+    const onScroll = () => {
+      const scrollY = window.scrollY + 140;
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (el) {
+          const top = el.offsetTop;
+          const bottom = top + el.offsetHeight;
+          if (scrollY >= top && scrollY < bottom) {
+            setActiveSection(id);
+            break;
+          }
+        }
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const navItems = [
-    { href: '#proyectos', label: UI_COPY.nav.projects[locale] },
-    { href: '#trayectoria', label: UI_COPY.nav.experience[locale] },
-    { href: '#stack', label: UI_COPY.nav.skills[locale] },
-    { href: '#contacto', label: UI_COPY.nav.contact[locale] }
+    { id: 'proyectos', href: '#proyectos', label: UI_COPY.nav.projects[locale] },
+    { id: 'trayectoria', href: '#trayectoria', label: UI_COPY.nav.experience[locale] },
+    { id: 'stack', href: '#stack', label: UI_COPY.nav.skills[locale] },
+    { id: 'contacto', href: '#contacto', label: UI_COPY.nav.contact[locale] }
   ];
 
   const cvHref = PROFILE.cvFiles[locale];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
           href="#inicio"
-          className="flex items-center gap-2.5 text-slate-900 transition-colors hover:text-blue-600"
+          className="group flex items-center gap-2.5 text-slate-950 transition-colors hover:text-blue-600"
         >
-          <span className="font-mono-tech inline-flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-sm font-semibold text-white">
+          <span className="font-mono-tech inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#0b0d12] text-sm font-semibold text-white shadow-xs transition-transform duration-150 group-hover:scale-105">
             {PROFILE.initials}
           </span>
-          <span className="font-display text-base font-bold tracking-tight">
-            {PROFILE.shortName}
-          </span>
+          <div className="flex flex-col">
+            <span className="font-display text-sm font-bold leading-tight tracking-tight sm:text-base">
+              {PROFILE.shortName}
+            </span>
+            <span className="font-mono-tech hidden text-[10px] font-medium text-zinc-500 sm:block">
+              DICIS · Full-Stack & Cloud
+            </span>
+          </div>
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Navegación principal">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium text-slate-600 transition-colors duration-150 hover:text-slate-950"
-            >
-              {item.label}
-            </a>
-          ))}
+        <nav className="hidden items-center gap-1 rounded-full border border-[var(--border)] bg-white/80 p-1 md:flex" aria-label="Navegación principal">
+          {navItems.map((item) => {
+            const active = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                className={`relative rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 ${
+                  active ? 'text-white' : 'text-zinc-600 hover:text-zinc-950'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-[#0b0d12]"
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
+              </a>
+            );
+          })}
         </nav>
 
-        <div className="hidden items-center gap-2.5 md:flex">
+        <div className="hidden items-center gap-2 md:flex">
+          <button
+            type="button"
+            onClick={onOpenPalette}
+            className="tactile-press inline-flex min-h-[38px] items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-white px-3 text-xs font-medium text-zinc-600 hover:border-zinc-400 hover:text-zinc-950"
+            aria-label={locale === 'es' ? 'Abrir buscador rápido (Ctrl+K)' : 'Open command palette (Ctrl+K)'}
+          >
+            <Search className="h-3.5 w-3.5 text-zinc-500" aria-hidden="true" />
+            <kbd className="font-mono-tech rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-700">
+              ⌘K
+            </kbd>
+          </button>
+
           <button
             type="button"
             onClick={onToggleLocale}
-            className="font-mono-tech inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 transition-colors duration-150 hover:border-slate-400 hover:bg-slate-50"
+            className="tactile-press font-mono-tech relative inline-flex min-h-[38px] items-center rounded-xl border border-[var(--border-strong)] bg-white p-1 text-[11px] font-semibold"
             aria-label={locale === 'es' ? 'Switch language to English' : 'Cambiar idioma a español'}
           >
-            <Languages className="h-3.5 w-3.5 text-blue-600" aria-hidden="true" />
-            <span>{locale === 'es' ? 'EN' : 'ES'}</span>
+            <span className={`relative z-10 rounded-lg px-2 py-1 transition-colors ${locale === 'es' ? 'text-white' : 'text-zinc-600'}`}>
+              {locale === 'es' && (
+                <motion.span
+                  layoutId="locale-pill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                  className="absolute inset-0 rounded-lg bg-blue-600"
+                />
+              )}
+              <span className="relative z-10">ES</span>
+            </span>
+            <span className={`relative z-10 rounded-lg px-2 py-1 transition-colors ${locale === 'en' ? 'text-white' : 'text-zinc-600'}`}>
+              {locale === 'en' && (
+                <motion.span
+                  layoutId="locale-pill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                  className="absolute inset-0 rounded-lg bg-blue-600"
+                />
+              )}
+              <span className="relative z-10">EN</span>
+            </span>
           </button>
 
           <a
             href={cvHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 text-xs font-semibold text-white transition-colors duration-150 hover:bg-blue-600"
+            className="tactile-press inline-flex min-h-[38px] items-center gap-2 rounded-xl bg-[#0b0d12] px-3.5 text-xs font-semibold text-white hover:bg-blue-600"
           >
-            <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+            <TechIcon name="PDF" size={16} />
             <span>{UI_COPY.nav.downloadCv[locale]}</span>
           </a>
         </div>
@@ -73,8 +146,17 @@ export function Navbar({ locale, onToggleLocale }: NavbarProps) {
         <div className="flex items-center gap-2 md:hidden">
           <button
             type="button"
+            onClick={onOpenPalette}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--border-strong)] bg-white text-zinc-700"
+            aria-label={locale === 'es' ? 'Abrir buscador rápido' : 'Open command palette'}
+          >
+            <Search className="h-4 w-4" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
             onClick={onToggleLocale}
-            className="font-mono-tech inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-semibold text-slate-700"
+            className="font-mono-tech inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--border-strong)] bg-white px-2.5 text-xs font-semibold text-zinc-800"
             aria-label={locale === 'es' ? 'Switch language to English' : 'Cambiar idioma a español'}
           >
             {locale === 'es' ? 'EN' : 'ES'}
@@ -83,7 +165,7 @@ export function Navbar({ locale, onToggleLocale }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-800"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--border-strong)] bg-white text-zinc-900"
             aria-expanded={menuOpen}
             aria-label={menuOpen ? UI_COPY.nav.menuClose[locale] : UI_COPY.nav.menuOpen[locale]}
           >
@@ -93,14 +175,14 @@ export function Navbar({ locale, onToggleLocale }: NavbarProps) {
       </div>
 
       {menuOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
+        <div className="border-t border-[var(--border)] bg-white px-4 py-4 md:hidden">
           <nav className="flex flex-col gap-1" aria-label="Menú móvil">
             {navItems.map((item) => (
               <a
-                key={item.href}
+                key={item.id}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950"
+                className="flex min-h-[44px] items-center rounded-xl px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950"
               >
                 {item.label}
               </a>
@@ -110,9 +192,9 @@ export function Navbar({ locale, onToggleLocale }: NavbarProps) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="mt-2 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 text-sm font-semibold text-white"
+              className="mt-2 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0b0d12] px-4 text-sm font-semibold text-white"
             >
-              <FileDown className="h-4 w-4" aria-hidden="true" />
+              <TechIcon name="PDF" size={18} />
               <span>{UI_COPY.nav.downloadCv[locale]}</span>
             </a>
           </nav>
