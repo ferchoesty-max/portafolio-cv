@@ -3,6 +3,9 @@ import { Code2, Cpu, FileCheck2, Shield, Sparkles } from 'lucide-react';
 interface IconMeta {
   src: string;
   darkInvert?: boolean;
+  thinBoost?: boolean;
+  darkRing?: boolean;
+  darkHalo?: boolean;
   wide?: boolean;
 }
 
@@ -22,8 +25,8 @@ const ICON_MAP: Record<string, IconMeta> = {
   css3: { src: '/icons/css.svg' },
   react: { src: '/icons/react.svg' },
   'react 19': { src: '/icons/react.svg' },
-  'next.js': { src: '/icons/nextjs.svg', darkInvert: true },
-  'next.js 16': { src: '/icons/nextjs.svg', darkInvert: true },
+  'next.js': { src: '/icons/nextjs.svg', darkRing: true },
+  'next.js 16': { src: '/icons/nextjs.svg', darkRing: true },
   'nuxt 4': { src: '/icons/nuxt.svg', wide: true },
   nuxt: { src: '/icons/nuxt.svg', wide: true },
   'vue 3': { src: '/icons/vue.svg' },
@@ -32,8 +35,8 @@ const ICON_MAP: Record<string, IconMeta> = {
   'tailwind css v4': { src: '/icons/tailwindcss.svg', wide: true },
   vite: { src: '/icons/vitejs.svg', wide: true },
   'node.js': { src: '/icons/nodejs.svg' },
-  'express 5': { src: '/icons/express.svg', darkInvert: true, wide: true },
-  express: { src: '/icons/express.svg', darkInvert: true, wide: true },
+  'express 5': { src: '/icons/express.svg', darkInvert: true, thinBoost: true, wide: true },
+  express: { src: '/icons/express.svg', darkInvert: true, thinBoost: true, wide: true },
   flask: { src: '/icons/flask.svg', darkInvert: true },
   postgresql: { src: '/icons/postgres.svg' },
   'postgresql 17': { src: '/icons/postgres.svg' },
@@ -42,8 +45,8 @@ const ICON_MAP: Record<string, IconMeta> = {
   firestore: { src: '/icons/firebase.svg' },
   'cloud firestore': { src: '/icons/firebase.svg' },
   'firebase auth': { src: '/icons/firebase.svg' },
-  sqlite: { src: '/icons/sqlite.svg', wide: true },
-  'sqlite 3': { src: '/icons/sqlite.svg', wide: true },
+  sqlite: { src: '/icons/sqlite.svg', darkHalo: true, wide: true },
+  'sqlite 3': { src: '/icons/sqlite.svg', darkHalo: true, wide: true },
   docker: { src: '/icons/docker.svg', wide: true },
   'docker compose': { src: '/icons/docker.svg', wide: true },
   'docker & compose': { src: '/icons/docker.svg', wide: true },
@@ -96,10 +99,28 @@ export function TechIcon({ name, size = 18, surface = 'auto', className = '' }: 
   const invertClass = !meta.darkInvert
     ? ''
     : surface === 'dark'
-      ? 'brightness-0 invert'
+      ? meta.thinBoost
+        ? 'brightness-0 invert drop-shadow-[0_0_0.5px_rgba(255,255,255,0.95)]'
+        : 'brightness-0 invert'
       : surface === 'auto'
-        ? 'dark:brightness-0 dark:invert'
+        ? meta.thinBoost
+          ? 'dark:brightness-0 dark:invert dark:drop-shadow-[0_0_0.5px_rgba(255,255,255,0.95)]'
+          : 'dark:brightness-0 dark:invert'
         : '';
+  const ringClass = meta.darkRing
+    ? surface === 'dark'
+      ? 'rounded-full ring-1 ring-slate-500/80'
+      : surface === 'auto'
+        ? 'rounded-full dark:ring-1 dark:ring-slate-500/80'
+        : ''
+    : '';
+  const haloClass = meta.darkHalo
+    ? surface === 'dark'
+      ? 'rounded bg-slate-100 px-1 py-0.5'
+      : surface === 'auto'
+        ? 'dark:rounded dark:bg-slate-100 dark:px-1 dark:py-0.5'
+        : ''
+    : '';
 
   return (
     <img
@@ -109,7 +130,7 @@ export function TechIcon({ name, size = 18, surface = 'auto', className = '' }: 
       width={width}
       height={size}
       style={{ width: meta.wide ? 'auto' : size, height: size, maxWidth: width }}
-      className={`shrink-0 object-contain select-none ${invertClass} ${className}`}
+      className={`shrink-0 object-contain select-none ${invertClass} ${ringClass} ${haloClass} ${className}`}
       loading="lazy"
     />
   );
