@@ -28,7 +28,13 @@ export function Navbar({
 
   useEffect(() => {
     const onScroll = () => {
-      const scrollY = window.scrollY + 140;
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollable > 0 && window.scrollY >= scrollable - 64) {
+        setActiveSection('contacto');
+        return;
+      }
+
+      const scrollY = window.scrollY + 160;
       for (const id of SECTION_IDS) {
         const el = document.getElementById(id);
         if (el) {
@@ -93,6 +99,8 @@ export function Navbar({
               <a
                 key={item.id}
                 href={item.href}
+                onClick={() => setActiveSection(item.id)}
+                aria-current={active ? 'location' : undefined}
                 className={`relative rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 ${
                   active
                     ? 'text-white'
@@ -247,7 +255,10 @@ export function Navbar({
               <a
                 key={item.id}
                 href={item.href}
-                onClick={() => setMenuOpen(false)}
+                onClick={() => {
+                  setActiveSection(item.id);
+                  setMenuOpen(false);
+                }}
                 className="flex min-h-[44px] items-center rounded-xl px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
               >
                 {item.label}

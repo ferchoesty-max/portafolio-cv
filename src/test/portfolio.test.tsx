@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import App from '../App';
@@ -181,5 +181,37 @@ describe('Interactividad, iconos oficiales y overlays en App', () => {
     await user.click(screen.getByRole('button', { name: /Copiar correo/i }));
     expect(writeText).toHaveBeenCalledWith(PROFILE.email);
     expect(screen.getByRole('button', { name: /Correo copiado/i })).toBeInTheDocument();
+  });
+
+  it('activa Contacto en la barra superior al llegar al fondo de la pagina', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const nav = screen.getByRole('navigation', { name: /Navegación principal/i });
+    const contactoLink = within(nav).getByRole('link', { name: 'Contacto' });
+    const proyectosLink = within(nav).getByRole('link', { name: 'Proyectos' });
+
+    Object.defineProperty(document.documentElement, 'scrollHeight', {
+      value: 3200,
+      configurable: true
+    });
+    Object.defineProperty(window, 'innerHeight', {
+      value: 900,
+      configurable: true
+    });
+    Object.defineProperty(window, 'scrollY', {
+      value: 2300,
+      configurable: true
+    });
+
+    act(() => {
+      window.dispatchEvent(new Event('scroll'));
+    });
+
+    expect(contactoLink).toHaveAttribute('aria-current', 'location');
+
+    await user.click(proyectosLink);
+    expect(proyectosLink).toHaveAttribute('aria-current', 'location');
+    expect(contactoLink).not.toHaveAttribute('aria-current', 'location');
   });
 });
