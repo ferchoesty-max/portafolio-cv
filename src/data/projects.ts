@@ -1,0 +1,224 @@
+import type { Project } from '../types/portfolio';
+
+export const PROJECTS: readonly Project[] = [
+  {
+    id: 'labcontrol-ug',
+    title: 'LabControl UG',
+    subtitle: {
+      es: 'Control y bitácora en tiempo real para laboratorios universitarios (Servicio Social DICIS)',
+      en: 'Real-time university lab workstation and equipment management system'
+    },
+    role: {
+      es: 'Co-autor de arquitectura y mantenedor del fork v1.0.0',
+      en: 'Architecture co-author & fork v1.0.0 maintainer'
+    },
+    summary: {
+      es: 'Digitaliza el préstamo de mesas e instrumentos de medición mediante QR por mesa, checklist de entrada/salida, NIP con hash, corte automático por bloque horario y exportación de bitácoras a PDF firmadas.',
+      en: 'Replaces paper lab logs with QR-based workstation check-ins, equipment checklists, hashed PIN locks, scheduled class-block cutoffs, and digitally signed PDF log exports.'
+    },
+    highlights: {
+      es: [
+        'Tiempo real por SSE (/api/eventos) con reconexión automática sin polling',
+        'NIP de 4 dígitos con hash + salt, Zod, Helmet, CORS y rate limiting por IP',
+        '205 pruebas automatizadas en Vitest + Supertest (94.96% de cobertura) y CI en GitHub Actions',
+        'Frontend React 19 con lazy loading por rutas y sistema visual Swiss Modernism 2.0'
+      ],
+      en: [
+        'Server-Sent Events (SSE) live updates across admin and student views without polling',
+        'Hashed 4-digit session PINs, strict Supabase RLS, Zod validation, Helmet, and rate limiting',
+        '205 automated backend tests with Vitest & Supertest (94.96% coverage) and GitHub Actions CI',
+        'Code-split React 19 frontend with Swiss Modernism 2.0 design tokens and PDF export'
+      ]
+    },
+    stack: ['React 19', 'Vite', 'Express 5', 'Supabase', 'PostgreSQL', 'PDFKit', 'Vitest', 'Render'],
+    status: 'live',
+    categories: ['live', 'fullstack', 'cloud'],
+    featured: true,
+    repoUrl: 'https://github.com/ferchoesty-max/LabControl-UG',
+    demoUrl: 'https://labcontrol-ug-demo.onrender.com',
+    secondaryDemoUrl: 'https://labcontrol-ug-demo.onrender.com/mesa/MESA-01',
+    secondaryDemoLabel: {
+      es: 'Vista QR Alumno (Mesa 01)',
+      en: 'Student QR View (Desk 01)'
+    }
+  },
+  {
+    id: 'pixel-voxel',
+    title: 'Pixel & Voxel',
+    subtitle: {
+      es: 'Plataforma web comercial para estudio de grabado láser e impresión 3D',
+      en: 'Commercial web platform for a laser engraving and 3D printing studio'
+    },
+    role: {
+      es: 'Desarrollador Frontend y Consultor Web (Freelance)',
+      en: 'Freelance Frontend Developer & Web Consultant'
+    },
+    summary: {
+      es: 'Sitio comercial con catálogo dinámico en TypeScript, galería con fotografía real del taller, SEO local estructurado y flujo directo de cotización hacia WhatsApp.',
+      en: 'Commercial site featuring a typed product catalog, real workshop photography gallery, structured local SEO, and direct WhatsApp quotation workflows.'
+    },
+    highlights: {
+      es: [
+        'Migrado a Next.js 16 y React 19 con catálogo desacoplado en src/data',
+        'Componentes vectoriales personalizados y diseño responsivo para cliente real'
+      ],
+      en: [
+        'Upgraded to Next.js 16 and React 19 with structured catalog data modules',
+        'Custom vector icons and responsive UI built for a real local business'
+      ]
+    },
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS'],
+    status: 'in_polish',
+    categories: ['fullstack']
+  },
+  {
+    id: 'aulamentor-ai',
+    title: 'AulaMentor AI',
+    subtitle: {
+      es: 'Plataforma educativa adaptativa con analítica docente y backend Python',
+      en: 'Adaptive learning platform with teacher analytics and Python API'
+    },
+    role: {
+      es: 'Arquitecto Full-Stack y Líder de Backend',
+      en: 'Full-Stack Architect & Backend Lead'
+    },
+    summary: {
+      es: 'Monorepo políglota con frontend Nuxt 4 y API en Flask + Pydantic sobre Cloud Firestore, con motor de preguntas adaptativo, gestión de cursos y tablero de avance grupal.',
+      en: 'Polyglot monorepo combining a Nuxt 4 web app with a Flask + Pydantic backend on Cloud Firestore, featuring an adaptive exam engine and group analytics.'
+    },
+    highlights: {
+      es: [
+        'Autenticación por roles con Firebase Auth y reglas de seguridad en Firestore',
+        'Motor adaptativo de exámenes y analítica de desempeño por tema'
+      ],
+      en: [
+        'Role-based authentication with Firebase Auth and Firestore security rules',
+        'Adaptive assessment engine with per-topic student performance analytics'
+      ]
+    },
+    stack: ['Nuxt 4', 'Python', 'Flask', 'Pydantic', 'Firestore', 'Firebase Auth'],
+    status: 'in_polish',
+    categories: ['fullstack', 'cloud'],
+    repoUrl: 'https://github.com/ferchoesty-max/aulamentor-ai'
+  },
+  {
+    id: 'cloudbudget',
+    title: 'CloudBudget',
+    subtitle: {
+      es: 'Gestor financiero en la nube con PostgreSQL, Docker y CI/CD',
+      en: 'Cloud budget manager with PostgreSQL, Docker, and CI/CD'
+    },
+    role: {
+      es: 'Colaborador Backend, Base de Datos y DevOps',
+      en: 'Backend, Database & DevOps Contributor'
+    },
+    summary: {
+      es: 'Aplicación web full-stack para control de presupuestos, gastos y categorías con API Express 5, PostgreSQL 18, contenedores Docker y pipeline automatizado.',
+      en: 'Full-stack budgeting and expense tracking app powered by an Express 5 API, PostgreSQL 18, Docker containers, and automated CI checks.'
+    },
+    highlights: {
+      es: [
+        'Contenerización con Dockerfile y orquestación en entorno cloud',
+        'Contratos compartidos y pruebas CRUD integradas en el flujo de entregas'
+      ],
+      en: [
+        'Containerized API deployment with Dockerfile and cloud database',
+        'Shared validation contracts and CRUD test coverage across releases'
+      ]
+    },
+    stack: ['Nuxt 4', 'Express 5', 'PostgreSQL', 'Docker', 'GitHub Actions'],
+    status: 'in_polish',
+    categories: ['cloud', 'fullstack'],
+    repoUrl: 'https://github.com/ferchoesty-max/cloudbudget'
+  },
+  {
+    id: 'filacero',
+    title: 'FilaCero',
+    subtitle: {
+      es: 'Sistema digital de gestión de turnos y ventanillas en PHP 8 y SQLite',
+      en: 'Digital queue and service-desk turn management system in PHP 8 & SQLite'
+    },
+    role: {
+      es: 'Desarrollador Full-Stack',
+      en: 'Full-Stack Developer'
+    },
+    summary: {
+      es: 'Plataforma ligera para emitir folios seguros, consultar posición en fila en tiempo real, administrar ventanillas y medir métricas diarias de atención sin dependencias pesadas.',
+      en: 'Lightweight queue platform supporting secure ticket issuance, live queue position tracking, operator desks, and daily service metrics.'
+    },
+    highlights: {
+      es: [
+        'Backend en PHP 8 + SQLite con control de estados, permisos y suite de pruebas',
+        'Panel operativo de atención y vista de métricas diarias'
+      ],
+      en: [
+        'PHP 8 + SQLite backend with state transitions, role checks, and test suite',
+        'Operator desk panel and daily service throughput metrics'
+      ]
+    },
+    stack: ['PHP 8', 'SQLite', 'HTML5', 'CSS3', 'JavaScript'],
+    status: 'in_polish',
+    categories: ['fullstack'],
+    repoUrl: 'https://github.com/ferchoesty-max/filacero'
+  },
+  {
+    id: 'gradecloud',
+    title: 'GradeCloud',
+    subtitle: {
+      es: 'Monorepo académico en TypeScript con PostgreSQL 17 y Docker Compose',
+      en: 'TypeScript academic monorepo with PostgreSQL 17 and Docker Compose'
+    },
+    role: {
+      es: 'Autor principal',
+      en: 'Lead Author'
+    },
+    summary: {
+      es: 'API REST tipada con Express 5, pool transaccional en PostgreSQL 17 y Zod 4, acompañada de cliente Nuxt 4, pruebas HTTP en Vitest/Supertest y smoke test E2E en CI.',
+      en: 'Typed Express 5 REST API with PostgreSQL 17 connection pooling and Zod 4 validation, paired with a Nuxt 4 SPA, Vitest/Supertest suites, and CI smoke tests.'
+    },
+    highlights: {
+      es: [
+        'Esquema SQL versionado (schema.sql, seed.sql) sobre PostgreSQL 17 en Docker Compose',
+        'Pruebas de integración HTTP (4/4) y pipeline completo en GitHub Actions'
+      ],
+      en: [
+        'Versioned SQL schema and seed scripts running on Docker Compose PostgreSQL 17',
+        'HTTP integration tests (4/4 passing) and end-to-end smoke checks in CI'
+      ]
+    },
+    stack: ['TypeScript', 'Express 5', 'Nuxt 4', 'PostgreSQL 17', 'Docker Compose', 'Zod 4', 'Vitest'],
+    status: 'repository',
+    categories: ['fullstack', 'cloud'],
+    repoUrl: 'https://github.com/ferchoesty-max/gradecloud'
+  },
+  {
+    id: 'cine-regina-systems',
+    title: 'Cine Regina & Sistemas Embebidos',
+    subtitle: {
+      es: 'Base de datos SQLite de 13 tablas, telemetría ESP32 y robótica en Webots',
+      en: '13-table SQLite database, ESP32 telemetry, and Webots autonomous robotics'
+    },
+    role: {
+      es: 'Autor principal',
+      en: 'Lead Author'
+    },
+    summary: {
+      es: 'Proyectos de ingeniería en sistemas y datos: esquema relacional con triggers y vistas en SQLite 3 para taquilla de cine, monitor serial IoT en Python/C++ (ESP32 + DHT11) y navegación con splines C² y Lidar.',
+      en: 'Systems and data engineering portfolio: 13-table SQLite 3 cinema schema with triggers and views, real-time ESP32 + Python thermal logger, and C² spline Lidar navigation in Webots.'
+    },
+    highlights: {
+      es: [
+        '13 tablas, 7 índices, disparadores de integridad y vistas SQL en Cine Regina',
+        'Control cinemático con evasión de obstáculos Lidar y telemetría IoT exportable a CSV'
+      ],
+      en: [
+        '13 relational tables, 7 indexes, integrity triggers, and occupancy views in SQLite 3',
+        'Kinematic differential control with Lidar avoidance and CSV IoT telemetry logging'
+      ]
+    },
+    stack: ['SQLite 3', 'Python', 'C / C++', 'ESP32', 'Webots', 'Tkinter', 'Matplotlib'],
+    status: 'repository',
+    categories: ['systems'],
+    repoUrl: 'https://github.com/ferchoesty-max/sistema-cine-regina'
+  }
+];
