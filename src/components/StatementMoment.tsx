@@ -40,7 +40,7 @@ export function StatementMoment({ locale }: StatementMomentProps) {
   return (
     <section
       ref={containerRef}
-      className="border-b border-[var(--border)] bg-[#0b0d12] py-16 text-white sm:py-24"
+      className="border-b border-[var(--border)] bg-[#0b0d12] py-16 text-white sm:py-24 dark:bg-[#0d111a]"
       aria-label={locale === 'es' ? 'Principio de ingeniería' : 'Engineering principle'}
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">

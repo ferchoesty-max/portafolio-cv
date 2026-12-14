@@ -23,7 +23,7 @@ export function ContactFooter({ locale }: ContactFooterProps) {
   };
 
   return (
-    <footer id="contacto" className="border-t border-slate-800 bg-[#0b0d12] py-16 text-slate-100">
+    <footer id="contacto" className="border-t border-slate-800 bg-[#0b0d12] py-16 text-slate-100 dark:bg-[#07090e]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="min-w-0 lg:col-span-7">

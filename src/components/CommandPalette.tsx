@@ -1,16 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, Copy, CornerDownLeft, FileText, Hash, Languages, Search, X } from 'lucide-react';
+import { ArrowUpRight, Copy, CornerDownLeft, FileText, Hash, Languages, Moon, Search, Sun, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { PROJECTS } from '../data/projects';
 import { TechIcon } from './TechIcon';
-import type { Locale, Project } from '../types/portfolio';
+import type { Locale, Project, Theme } from '../types/portfolio';
 
 interface CommandPaletteProps {
   open: boolean;
   locale: Locale;
+  theme: Theme;
   onClose: () => void;
   onToggleLocale: () => void;
+  onToggleTheme: () => void;
   onSelectProject: (project: Project) => void;
 }
 
@@ -27,8 +29,10 @@ interface PaletteItem {
 export function CommandPalette({
   open,
   locale,
+  theme,
   onClose,
   onToggleLocale,
+  onToggleTheme,
   onSelectProject
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
@@ -131,6 +135,24 @@ export function CommandPalette({
         }
       },
       {
+        id: 'act-theme',
+        group: locale === 'es' ? 'Acciones rápidas' : 'Quick actions',
+        label:
+          theme === 'dark'
+            ? locale === 'es'
+              ? 'Cambiar a modo claro'
+              : 'Switch to light mode'
+            : locale === 'es'
+              ? 'Cambiar a modo oscuro'
+              : 'Switch to dark mode',
+        hint: theme === 'dark' ? 'dark -> light' : 'light -> dark',
+        icon: 'action',
+        run: () => {
+          onToggleTheme();
+          handleClose();
+        }
+      },
+      {
         id: 'act-locale',
         group: locale === 'es' ? 'Acciones rápidas' : 'Quick actions',
         label: locale === 'es' ? 'Cambiar idioma a Inglés (EN)' : 'Switch language to Spanish (ES)',
@@ -155,7 +177,7 @@ export function CommandPalette({
       ...projectItems
     ];
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [locale, onSelectProject, onToggleLocale]);
+  }, [locale, onSelectProject, onToggleLocale, onToggleTheme, theme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -279,6 +301,12 @@ export function CommandPalette({
                                 <Copy className="h-4 w-4 shrink-0 text-slate-300" aria-hidden="true" />
                               ) : item.id === 'act-locale' ? (
                                 <Languages className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+                              ) : item.id === 'act-theme' ? (
+                                theme === 'dark' ? (
+                                  <Sun className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+                                ) : (
+                                  <Moon className="h-4 w-4 shrink-0 text-blue-400" aria-hidden="true" />
+                                )
                               ) : (
                                 <ArrowUpRight className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
                               )

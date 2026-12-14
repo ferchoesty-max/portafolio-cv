@@ -1,6 +1,8 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  color-scheme: light;
   --bg: #f7f6f2;
   --surface: #ffffff;
   --surface-subtle: #f1efe9;
@@ -16,6 +18,19 @@
   --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.dark {
+  --bg: #090b10;
+  --surface: #111520;
+  --surface-subtle: #161b28;
+  --obsidian: #0f131d;
+  --obsidian-card: #161c2a;
+  --ink: #f8fafc;
+  --muted: #a1a1aa;
+  --border: #1e2536;
+  --border-strong: #2e384f;
+  color-scheme: dark;
 }
 
 html {
@@ -57,6 +72,19 @@ a,
 .bg-editorial-dots {
   background-image: radial-gradient(rgba(11, 13, 18, 0.08) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+.dark .bg-editorial-dots {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .bg-obsidian-grid {

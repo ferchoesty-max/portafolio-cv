@@ -68,32 +68,38 @@ const ICON_MAP: Record<string, IconMeta> = {
 interface TechIconProps {
   name: string;
   size?: number;
-  surface?: 'light' | 'dark';
+  surface?: 'auto' | 'light' | 'dark';
   className?: string;
 }
 
-export function TechIcon({ name, size = 18, surface = 'light', className = '' }: TechIconProps) {
+export function TechIcon({ name, size = 18, surface = 'auto', className = '' }: TechIconProps) {
   const key = name.trim().toLowerCase();
   const meta = ICON_MAP[key];
 
   if (!meta) {
     if (key.includes('jwt') || key.includes('pydantic')) {
-      return <Shield style={{ width: size, height: size }} className={`shrink-0 text-blue-600 ${className}`} aria-hidden="true" />;
+      return <Shield style={{ width: size, height: size }} className={`shrink-0 text-blue-600 dark:text-blue-400 ${className}`} aria-hidden="true" />;
     }
     if (key.includes('pdf')) {
-      return <FileCheck2 style={{ width: size, height: size }} className={`shrink-0 text-rose-600 ${className}`} aria-hidden="true" />;
+      return <FileCheck2 style={{ width: size, height: size }} className={`shrink-0 text-rose-600 dark:text-rose-400 ${className}`} aria-hidden="true" />;
     }
     if (key.includes('esp32') || key.includes('webots')) {
-      return <Cpu style={{ width: size, height: size }} className={`shrink-0 text-amber-600 ${className}`} aria-hidden="true" />;
+      return <Cpu style={{ width: size, height: size }} className={`shrink-0 text-amber-600 dark:text-amber-400 ${className}`} aria-hidden="true" />;
     }
     if (key.includes('rest') || key.includes('sse')) {
-      return <Sparkles style={{ width: size, height: size }} className={`shrink-0 text-emerald-600 ${className}`} aria-hidden="true" />;
+      return <Sparkles style={{ width: size, height: size }} className={`shrink-0 text-emerald-600 dark:text-emerald-400 ${className}`} aria-hidden="true" />;
     }
-    return <Code2 style={{ width: size, height: size }} className={`shrink-0 text-slate-500 ${className}`} aria-hidden="true" />;
+    return <Code2 style={{ width: size, height: size }} className={`shrink-0 text-slate-500 dark:text-slate-400 ${className}`} aria-hidden="true" />;
   }
 
   const width = meta.wide ? Math.round(size * 1.45) : size;
-  const invertClass = surface === 'dark' && meta.darkInvert ? 'brightness-0 invert' : '';
+  const invertClass = !meta.darkInvert
+    ? ''
+    : surface === 'dark'
+      ? 'brightness-0 invert'
+      : surface === 'auto'
+        ? 'dark:brightness-0 dark:invert'
+        : '';
 
   return (
     <img
