@@ -59,17 +59,22 @@ export const PROJECTS: readonly Project[] = [
     },
     highlights: {
       es: [
-        'Migrado a Next.js 16 y React 19 con catálogo desacoplado en src/data',
-        'Componentes vectoriales personalizados y diseño responsivo para cliente real'
+        'Migrado a Next.js 16 y React 19 con catálogo, galería y datos del negocio desacoplados en src/data',
+        '19 fotografías reales en WebP (< 200 KB) con lightbox accesible y modal de cotización con trampa de foco',
+        'WCAG AA, SEO local JSON-LD y Lighthouse móvil: Performance 96, Accessibility 100, Best Practices 100 y SEO 100',
+        '11 pruebas automatizadas en Vitest + Testing Library integradas en GitHub Actions CI y despliegue en Vercel'
       ],
       en: [
-        'Upgraded to Next.js 16 and React 19 with structured catalog data modules',
-        'Custom vector icons and responsive UI built for a real local business'
+        'Upgraded to Next.js 16 and React 19 with typed catalog, gallery, and business modules in src/data',
+        '19 real workshop WebP photos (< 200 KB) with keyboard-accessible lightbox and focus-trapped quote modal',
+        'WCAG AA compliance, local JSON-LD SEO, and mobile Lighthouse scores: 96 Performance, 100 A11y/Best Practices/SEO',
+        '11 automated Vitest & Testing Library checks running in GitHub Actions CI, deployed on Vercel'
       ]
     },
-    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS'],
-    status: 'in_polish',
-    categories: ['fullstack']
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Vitest', 'Vercel'],
+    status: 'live',
+    categories: ['live', 'fullstack'],
+    demoUrl: 'https://pixel-and-voxel.vercel.app'
   },
   {
     id: 'aulamentor-ai',
