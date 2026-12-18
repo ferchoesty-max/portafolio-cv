@@ -93,18 +93,23 @@ export const PROJECTS: readonly Project[] = [
     },
     highlights: {
       es: [
-        'Autenticación por roles con Firebase Auth y reglas de seguridad en Firestore',
-        'Motor adaptativo de exámenes y analítica de desempeño por tema'
+        'Demo pública de un clic (Estudiante y Docente) mediante custom tokens de Firebase Auth sin contraseñas en el repositorio',
+        'Motor adaptativo con retroalimentación determinista bajo demanda, sets de práctica de 3 preguntas y resumen ejecutivo grupal + CSV',
+        'Seguridad reforzada: cierre de auto-escalación de rol, reglas Firestore allow write: if false y límites diarios/ráfaga',
+        '59 pruebas en pytest (87.09% cobertura), Vitest, CI en GitHub Actions y despliegue dual (API + Web) en Vercel'
       ],
       en: [
-        'Role-based authentication with Firebase Auth and Firestore security rules',
-        'Adaptive assessment engine with per-topic student performance analytics'
+        'One-click public demo (Student and Teacher) powered by Firebase Auth custom tokens with zero passwords in source control',
+        'Adaptive engine with deterministic on-demand explanations, 3-question practice sets, zero-PII group summary, and CSV export',
+        'Hardened security: closed teacher role self-escalation, strict Firestore allow write: if false rules, and daily/burst limits',
+        '59 pytest tests (87.09% coverage), Vitest checks, GitHub Actions CI, and dual API + Web deployment on Vercel'
       ]
     },
-    stack: ['Nuxt 4', 'Python', 'Flask', 'Pydantic', 'Firestore', 'Firebase Auth'],
-    status: 'in_polish',
-    categories: ['fullstack', 'cloud'],
-    repoUrl: 'https://github.com/ferchoesty-max/aulamentor-ai'
+    stack: ['Nuxt 4', 'Python', 'Flask', 'Pydantic', 'Firestore', 'Firebase Auth', 'Pytest', 'Vercel'],
+    status: 'live',
+    categories: ['live', 'fullstack', 'cloud'],
+    repoUrl: 'https://github.com/ferchoesty-max/aulamentor-ai-demo',
+    demoUrl: 'https://aulamentor-ai.vercel.app'
   },
   {
     id: 'cloudbudget',
