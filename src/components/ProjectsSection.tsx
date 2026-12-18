@@ -321,10 +321,22 @@ function StandardProjectCard({
         </div>
 
         <div className="mt-5 flex flex-wrap items-center gap-2.5">
+          {project.demoUrl && (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="tactile-press group inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 text-xs font-semibold text-white hover:bg-blue-500"
+            >
+              <span>{UI_COPY.projects.demoBtn[locale]}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            </a>
+          )}
+
           <button
             type="button"
             onClick={() => onSelectProject(project)}
-            className="tactile-press inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#0b0d12] px-3.5 text-xs font-semibold text-white hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-500"
+            className="tactile-press inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#0b0d12] px-3.5 text-xs font-semibold text-white hover:bg-blue-600 dark:bg-slate-800 dark:hover:bg-blue-600"
           >
             <Layers className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{locale === 'es' ? 'Ver arquitectura' : 'Inspect architecture'}</span>
