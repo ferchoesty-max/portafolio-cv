@@ -115,31 +115,36 @@ export const PROJECTS: readonly Project[] = [
     id: 'cloudbudget',
     title: 'CloudBudget',
     subtitle: {
-      es: 'Gestor financiero en la nube con PostgreSQL, Docker y CI/CD',
-      en: 'Cloud budget manager with PostgreSQL, Docker, and CI/CD'
+      es: 'Finanzas personales en la nube con presupuestos, metas, gráficas SVG y PWA',
+      en: 'Cloud personal finance app with budgets, savings goals, SVG charts, and PWA'
     },
     role: {
-      es: 'Colaborador Backend, Base de Datos y DevOps',
-      en: 'Backend, Database & DevOps Contributor'
+      es: 'Co-autor del proyecto en equipo y líder de la edición portafolio v1.0',
+      en: 'Team project co-author & portfolio edition v1.0 lead'
     },
     summary: {
-      es: 'Aplicación web full-stack para control de presupuestos, gastos y categorías con API Express 5, PostgreSQL 18, contenedores Docker y pipeline automatizado.',
-      en: 'Full-stack budgeting and expense tracking app powered by an Express 5 API, PostgreSQL 18, Docker containers, and automated CI checks.'
+      es: 'Nacido como proyecto en equipo en Cómputo en la Nube y endurecido en una edición portafolio independiente con JWT obligatorio, aislamiento por usuario, PostgreSQL 17 en Supabase, CI real, gráficas SVG accesibles y despliegue dual en Vercel.',
+      en: 'Built originally as a Cloud Computing team project and hardened into a standalone portfolio edition with mandatory JWT auth, per-user isolation, PostgreSQL 17 on Supabase, real CI, accessible SVG charts, and dual Vercel deployment.'
     },
     highlights: {
       es: [
-        'Contenerización con Dockerfile y orquestación en entorno cloud',
-        'Contratos compartidos y pruebas CRUD integradas en el flujo de entregas'
+        'Seguridad: JWT obligatorio en rutas de datos, aislamiento A vs B, demo aislada sin contraseñas fijas, rate limit estricto, HSTS, CSP y Permissions-Policy',
+        'Funciones completas: gráficas SVG accesibles con tabla de respaldo, alertas al 80%/100%, metas de ahorro, recurrentes idempotentes, importación CSV y reporte PDF en el navegador',
+        'Calidad e infraestructura: CI en GitHub Actions con Postgres 17, Vitest, Playwright E2E, OpenAPI 3.1 en /api/docs, logs JSON, Docker multi-stage no root y despliegue en Vercel + Supabase',
+        'Experiencia y diseño: modo claro/oscuro sin parpadeo, fuentes autoalojadas, diálogos accesibles propios y PWA con service worker que no cachea datos de la API'
       ],
       en: [
-        'Containerized API deployment with Dockerfile and cloud database',
-        'Shared validation contracts and CRUD test coverage across releases'
+        'Security: mandatory JWT on data routes, strict user A vs B isolation, passwordless isolated demo endpoint, strict rate limiting, HSTS, CSP, and Permissions-Policy',
+        'Full features: accessible SVG charts with fallback tables, 80%/100% budget alerts, savings goals, idempotent recurring templates, CSV import, and client-side PDF export',
+        'Quality & infra: GitHub Actions CI with Postgres 17, Vitest, Playwright E2E, OpenAPI 3.1 at /api/docs, JSON logs, non-root multi-stage Docker, and Vercel + Supabase hosting',
+        'UX & design: flicker-free light/dark theme, self-hosted fonts, custom accessible confirm dialogs, and a PWA whose service worker never caches API responses'
       ]
     },
-    stack: ['Nuxt 4', 'Express 5', 'PostgreSQL', 'Docker', 'GitHub Actions'],
-    status: 'in_polish',
-    categories: ['cloud', 'fullstack'],
-    repoUrl: 'https://github.com/ferchoesty-max/cloudbudget'
+    stack: ['Nuxt 4', 'Express 5', 'PostgreSQL', 'Supabase', 'Docker', 'Vitest', 'Playwright', 'GitHub Actions', 'Vercel'],
+    status: 'live',
+    categories: ['live', 'fullstack', 'cloud'],
+    repoUrl: 'https://github.com/ferchoesty-max/cloudbudget-demo',
+    demoUrl: 'https://cloudbudget-demo.vercel.app'
   },
   {
     id: 'filacero',
