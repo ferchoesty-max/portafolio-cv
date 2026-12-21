@@ -162,13 +162,15 @@ export const PROJECTS: readonly Project[] = [
         'Tiempo real por SSE (/api/eventos) con reconexión automática sin polling',
         'NIP de 4 dígitos con hash + salt, Zod, Helmet, CORS y rate limiting por IP',
         '205 pruebas automatizadas en Vitest + Supertest (94.96% de cobertura) y CI en GitHub Actions',
-        'Frontend React 19 con lazy loading por rutas y sistema visual Swiss Modernism 2.0'
+        'Frontend React 19 con lazy loading por rutas y sistema visual Swiss Modernism 2.0',
+        'Acceso demo de un clic en solo lectura protegido en backend (403) y RLS de Supabase, sin contraseñas fijas'
       ],
       en: [
         'Server-Sent Events (SSE) live updates across admin and student views without polling',
         'Hashed 4-digit session PINs, strict Supabase RLS, Zod validation, Helmet, and rate limiting',
         '205 automated backend tests with Vitest & Supertest (94.96% coverage) and GitHub Actions CI',
-        'Code-split React 19 frontend with Swiss Modernism 2.0 design tokens and PDF export'
+        'Code-split React 19 frontend with Swiss Modernism 2.0 design tokens and PDF export',
+        'Passwordless one-click read-only demo access enforced in backend middleware (403) and Supabase RLS'
       ]
     },
     stack: ['React 19', 'Vite', 'Express 5', 'Supabase', 'PostgreSQL', 'PDFKit', 'Vitest', 'Render'],
