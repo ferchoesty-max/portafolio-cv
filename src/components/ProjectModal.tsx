@@ -122,7 +122,7 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
                   rel="noopener noreferrer"
                   className="tactile-press inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-blue-600 px-4 text-xs font-semibold text-white hover:bg-blue-500"
                 >
-                  <span>{UI_COPY.projects.demoBtn[locale]}</span>
+                  <span>{project.demoLabel?.[locale] ?? UI_COPY.projects.demoBtn[locale]}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               )}

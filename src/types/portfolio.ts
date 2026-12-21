@@ -25,9 +25,9 @@ export interface Project {
   stack: readonly string[];
   status: ProjectStatus;
   categories: readonly ProjectCategory[];
-  featured?: boolean;
   repoUrl?: string;
   demoUrl?: string;
+  demoLabel?: LocalizedText;
   secondaryDemoUrl?: string;
   secondaryDemoLabel?: LocalizedText;
 }

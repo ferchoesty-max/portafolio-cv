@@ -26,12 +26,27 @@ describe('Integridad de datos del portafolio', () => {
     }
   });
 
-  it('mantiene LabControl UG destacado en vivo con la URL verificada de Render', () => {
+  it('ordena los proyectos en vivo primero y usa las rutas oficiales de demo', () => {
     const labcontrol = PROJECTS.find((p) => p.id === 'labcontrol-ug');
+    const filacero = PROJECTS.find((p) => p.id === 'filacero');
+
     expect(labcontrol).toBeDefined();
     expect(labcontrol?.status).toBe('live');
-    expect(labcontrol?.featured).toBe(true);
-    expect(labcontrol?.demoUrl).toBe('https://labcontrol-ug-demo.onrender.com');
+    expect(labcontrol?.demoUrl).toBe('https://labcontrol-ug-demo.onrender.com/auth-lab-dicis-0');
+    expect(labcontrol?.secondaryDemoUrl).toBe('https://labcontrol-ug-demo.onrender.com/mesa/MESA-01');
+
+    expect(filacero).toBeDefined();
+    expect(filacero?.status).toBe('live');
+    expect(filacero?.categories).toContain('live');
+    expect(filacero?.demoUrl).toBe('https://filacero-demo.vercel.app');
+    expect(filacero?.repoUrl).toBe('https://github.com/ferchoesty-max/filacero-demo');
+
+    const firstRepoIdx = PROJECTS.findIndex((p) => p.status !== 'live');
+    expect(firstRepoIdx).toBeGreaterThan(0);
+    for (let i = 0; i < firstRepoIdx; i++) {
+      expect(PROJECTS[i]?.status).toBe('live');
+    }
+    expect(PROJECTS[0]?.id).toBe('filacero');
   });
 
   it('apunta a rutas validas para ambos CVs en PDF', () => {

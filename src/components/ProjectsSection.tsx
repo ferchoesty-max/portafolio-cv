@@ -1,5 +1,5 @@
-import { useState, type MouseEvent } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { useState } from 'react';
+import { motion } from 'motion/react';
 import { ArrowUpRight, CheckCircle2, Layers, Lock, QrCode } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
 import { UI_COPY } from '../data/copy';
@@ -12,241 +12,14 @@ interface ProjectsSectionProps {
 }
 
 const STATUS_STYLES: Record<ProjectStatus, string> = {
-  live: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
+  live: 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300',
   in_polish:
     'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300',
   repository:
     'border-zinc-200 bg-zinc-100 text-zinc-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
 };
 
-type FeaturedTab = 'arch' | 'security' | 'ci';
-
-const FEATURED_TABS: Record<
-  FeaturedTab,
-  {
-    label: Record<Locale, string>;
-    points: Record<Locale, readonly string[]>;
-  }
-> = {
-  arch: {
-    label: { es: 'Arquitectura SSE', en: 'SSE Architecture' },
-    points: {
-      es: [
-        'Canal Server-Sent Events (/api/eventos y /api/eventos/mesa/:id) para actualizar mesas en tiempo real sin polling.',
-        'Backend Express 5 desacoplado en capas Controller -> Service -> Repository, sirviendo el build SPA en el mismo origen.'
-      ],
-      en: [
-        'Server-Sent Events streams (/api/eventos & /api/eventos/mesa/:id) for live desk updates without client polling.',
-        'Layered Express 5 backend (Controller -> Service -> Repository) serving the Vite SPA build from a single service.'
-      ]
-    }
-  },
-  security: {
-    label: { es: 'Seguridad & RLS', en: 'Security & RLS' },
-    points: {
-      es: [
-        'NIP de 4 dígitos guardado con hash + salt (nip_hash) y límite de intentos en servidor; la columna en claro fue eliminada.',
-        'Validación estricta con Zod, cabeceras Helmet CSP, CORS configurable, rate limit por IP y RLS en Supabase.'
-      ],
-      en: [
-        '4-digit session PINs hashed with salt (nip_hash) and server-side attempt throttling; plaintext column dropped.',
-        'Zod schema validation, Helmet CSP headers, configurable CORS, IP rate limits, and strict Supabase RLS policies.'
-      ]
-    }
-  },
-  ci: {
-    label: { es: 'Pruebas & PDF', en: 'Tests & PDF' },
-    points: {
-      es: [
-        '205 pruebas automatizadas con Vitest + Supertest (94.96% de cobertura), ESLint limpio y GitHub Actions CI en verde.',
-        'Exportación de bitácoras oficiales a PDF firmadas digitalmente desde /api/sesiones/bitacora.pdf con PDFKit.'
-      ],
-      en: [
-        '205 automated Vitest + Supertest specs (94.96% coverage), clean ESLint, and passing GitHub Actions CI.',
-        'Digitally signed official lab logs exported as multi-page PDFs from /api/sesiones/bitacora.pdf via PDFKit.'
-      ]
-    }
-  }
-};
-
-function FeaturedLabControlCard({
-  project,
-  locale,
-  onSelectProject
-}: {
-  project: Project;
-  locale: Locale;
-  onSelectProject: (project: Project) => void;
-}) {
-  const [tab, setTab] = useState<FeaturedTab>('arch');
-
-  const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
-  };
-
-  return (
-    <article
-      onMouseMove={handleMouseMove}
-      className="spotlight-card bg-obsidian-grid w-full min-w-0 overflow-hidden rounded-3xl border border-slate-800 bg-[#0b0d12] p-5 text-slate-100 shadow-lg sm:p-6 lg:col-span-2 lg:p-8 dark:border-slate-700/80 dark:bg-[#0f131d]"
-    >
-      <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-        <div className="min-w-0 lg:col-span-7">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="font-mono-tech rounded-md bg-blue-500/15 px-2.5 py-1 text-[11px] font-semibold tracking-wider text-blue-300">
-              {UI_COPY.projects.featuredTag[locale]}
-            </span>
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${STATUS_STYLES.live}`}
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-              {UI_COPY.projects.statusLabels.live[locale]}
-            </span>
-          </div>
-
-          <h3 className="font-display mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            {project.title}
-          </h3>
-
-          <p className="mt-1.5 text-sm font-medium text-blue-400">
-            {project.subtitle[locale]}
-          </p>
-
-          <p className="mt-2 text-xs font-semibold text-slate-400">
-            {UI_COPY.projects.roleLabel[locale]}{' '}
-            <span className="font-medium text-slate-200">{project.role[locale]}</span>
-          </p>
-
-          <p className="mt-4 text-sm leading-relaxed text-slate-300">
-            {project.summary[locale]}
-          </p>
-
-          <div className="mt-5 flex flex-wrap gap-2">
-            {project.stack.map((tech) => (
-              <span
-                key={tech}
-                className="font-mono-tech inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-[#131720] px-2.5 py-1 text-[11px] font-medium text-slate-200"
-              >
-                <TechIcon name={tech} size={14} surface="dark" />
-                <span>{tech}</span>
-              </span>
-            ))}
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center gap-2.5">
-            {project.demoUrl && (
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="tactile-press group inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-blue-600 px-4 text-xs font-semibold text-white hover:bg-blue-500"
-              >
-                <span>{UI_COPY.projects.demoBtn[locale]}</span>
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-              </a>
-            )}
-
-            {project.secondaryDemoUrl && project.secondaryDemoLabel && (
-              <a
-                href={project.secondaryDemoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="tactile-press inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-blue-500/40 bg-blue-500/10 px-4 text-xs font-semibold text-blue-300 hover:bg-blue-500/20"
-              >
-                <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{project.secondaryDemoLabel[locale]}</span>
-              </a>
-            )}
-
-            {project.repoUrl && (
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="tactile-press inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 text-xs font-semibold text-slate-100 hover:border-slate-500"
-              >
-                <TechIcon name="GitHub" size={15} surface="dark" />
-                <span>{UI_COPY.projects.repoBtn[locale]}</span>
-              </a>
-            )}
-
-            <button
-              type="button"
-              onClick={() => onSelectProject(project)}
-              className="tactile-press inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#131720] px-4 text-xs font-semibold text-slate-300 hover:border-slate-500 hover:text-white"
-            >
-              <Layers className="h-3.5 w-3.5 text-blue-400" aria-hidden="true" />
-              <span>{locale === 'es' ? 'Ver arquitectura' : 'Inspect architecture'}</span>
-            </button>
-          </div>
-        </div>
-
-        <div className="min-w-0 rounded-2xl border border-slate-800 bg-[#131720] p-4 lg:col-span-5">
-          <div className="flex flex-wrap gap-1 rounded-xl border border-slate-800 bg-slate-950/70 p-1">
-            {(Object.keys(FEATURED_TABS) as FeaturedTab[]).map((key) => {
-              const active = tab === key;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setTab(key)}
-                  className={`relative flex-1 rounded-lg px-2.5 py-2 text-[11px] font-semibold transition-colors ${
-                    active ? 'text-white' : 'text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="featured-spec-tab"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-lg bg-blue-600"
-                    />
-                  )}
-                  <span className="relative z-10 whitespace-nowrap">{FEATURED_TABS[key].label[locale]}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <AnimatePresence mode="wait">
-            <motion.ul
-              key={tab}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.16 }}
-              className="mt-4 space-y-3"
-            >
-              {FEATURED_TABS[tab].points[locale].map((point) => (
-                <li key={point} className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-200">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </motion.ul>
-          </AnimatePresence>
-
-          <div className="mt-5 grid grid-cols-3 gap-2 border-t border-slate-800 pt-4 text-center">
-            <div className="rounded-lg bg-slate-900/80 p-2">
-              <div className="font-display text-base font-bold text-white">205</div>
-              <div className="font-mono-tech text-[10px] text-slate-400">Tests</div>
-            </div>
-            <div className="rounded-lg bg-slate-900/80 p-2">
-              <div className="font-display text-base font-bold text-emerald-400">94.9%</div>
-              <div className="font-mono-tech text-[10px] text-slate-400">Coverage</div>
-            </div>
-            <div className="rounded-lg bg-slate-900/80 p-2">
-              <div className="font-display text-base font-bold text-blue-400">SSE</div>
-              <div className="font-mono-tech text-[10px] text-slate-400">Live Sync</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function StandardProjectCard({
+function ProjectCard({
   project,
   locale,
   onSelectProject
@@ -256,6 +29,7 @@ function StandardProjectCard({
   onSelectProject: (project: Project) => void;
 }) {
   const statusLabel = UI_COPY.projects.statusLabels[project.status][locale];
+  const primaryDemoText = project.demoLabel?.[locale] ?? UI_COPY.projects.demoBtn[locale];
 
   return (
     <article className="tactile-press group flex min-w-0 flex-col justify-between rounded-2xl border border-[var(--border)] bg-white p-5 shadow-2xs hover:border-blue-300 hover:shadow-md sm:p-6 dark:bg-[#111520] dark:hover:border-blue-500/60">
@@ -328,8 +102,20 @@ function StandardProjectCard({
               rel="noopener noreferrer"
               className="tactile-press group inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 text-xs font-semibold text-white hover:bg-blue-500"
             >
-              <span>{UI_COPY.projects.demoBtn[locale]}</span>
+              <span>{primaryDemoText}</span>
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            </a>
+          )}
+
+          {project.secondaryDemoUrl && project.secondaryDemoLabel && (
+            <a
+              href={project.secondaryDemoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="tactile-press inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3.5 text-xs font-semibold text-blue-800 hover:bg-blue-100 dark:border-blue-500/40 dark:bg-blue-500/10 dark:text-blue-300 dark:hover:bg-blue-500/20"
+            >
+              <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{project.secondaryDemoLabel[locale]}</span>
             </a>
           )}
 
@@ -448,23 +234,14 @@ export function ProjectsSection({ locale, onSelectProject }: ProjectsSectionProp
             transition={{ duration: 0.2 }}
             className="mt-10 grid gap-6 lg:grid-cols-2"
           >
-            {filteredProjects.map((project) =>
-              project.featured ? (
-                <FeaturedLabControlCard
-                  key={project.id}
-                  project={project}
-                  locale={locale}
-                  onSelectProject={onSelectProject}
-                />
-              ) : (
-                <StandardProjectCard
-                  key={project.id}
-                  project={project}
-                  locale={locale}
-                  onSelectProject={onSelectProject}
-                />
-              )
-            )}
+            {filteredProjects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                locale={locale}
+                onSelectProject={onSelectProject}
+              />
+            ))}
           </motion.div>
         )}
       </div>

@@ -54,7 +54,6 @@ export const UI_COPY = {
       in_polish: { es: 'En pulido final', en: 'In final polish' },
       repository: { es: 'Código en GitHub', en: 'On GitHub' }
     } satisfies Record<ProjectStatus, Record<Locale, string>>,
-    featuredTag: { es: 'PROYECTO DESTACADO · SERVICIO SOCIAL', en: 'FEATURED SYSTEM · SOCIAL SERVICE' },
     roleLabel: { es: 'Rol:', en: 'Role:' },
     demoBtn: { es: 'Demo en vivo', en: 'Live demo' },
     repoBtn: { es: 'Repositorio', en: 'GitHub Repo' },

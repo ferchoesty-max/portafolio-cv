@@ -49,8 +49,8 @@ const DIAGRAMS: readonly DiagramSpec[] = [
       }
     ],
     footerNote: {
-      es: 'En producción demo: labcontrol-ug-demo.onrender.com',
-      en: 'Live demo: labcontrol-ug-demo.onrender.com'
+      es: 'En producción demo: /auth-lab-dicis-0',
+      en: 'Live demo: /auth-lab-dicis-0'
     }
   },
   {
@@ -230,7 +230,7 @@ export function LiveArchitectureCard({ locale }: { locale: Locale }) {
           {current.footerNote[locale]}
         </span>
         <a
-          href="https://labcontrol-ug-demo.onrender.com"
+          href="https://labcontrol-ug-demo.onrender.com/auth-lab-dicis-0"
           target="_blank"
           rel="noopener noreferrer"
           className="group inline-flex items-center gap-1 text-xs font-semibold text-blue-400 transition-colors hover:text-blue-300"

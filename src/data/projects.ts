@@ -1,115 +1,42 @@
 import type { Project } from '../types/portfolio';
 
+// Orden coherente: proyectos en vivo primero (del sprint más reciente al primero),
+// seguidos de proyectos de repositorio.
 export const PROJECTS: readonly Project[] = [
   {
-    id: 'labcontrol-ug',
-    title: 'LabControl UG',
+    id: 'filacero',
+    title: 'FilaCero',
     subtitle: {
-      es: 'Control y bitácora en tiempo real para laboratorios universitarios (Servicio Social DICIS)',
-      en: 'Real-time university lab workstation and equipment management system'
+      es: 'Sistema de gestión de turnos y ventanillas en PHP 8.5 y PostgreSQL',
+      en: 'Digital queue and service-desk turn management system in PHP 8.5 & PostgreSQL'
     },
     role: {
-      es: 'Co-autor de arquitectura y mantenedor del fork v1.0.0',
-      en: 'Architecture co-author & fork v1.0.0 maintainer'
+      es: 'Co-autor del proyecto en equipo y líder de la edición portafolio v1.1',
+      en: 'Team project co-author & portfolio edition v1.1 lead'
     },
     summary: {
-      es: 'Digitaliza el préstamo de mesas e instrumentos de medición mediante QR por mesa, checklist de entrada/salida, NIP con hash, corte automático por bloque horario y exportación de bitácoras a PDF firmadas.',
-      en: 'Replaces paper lab logs with QR-based workstation check-ins, equipment checklists, hashed PIN locks, scheduled class-block cutoffs, and digitally signed PDF log exports.'
+      es: 'Ordena la fila en ventanillas escolares con kiosco de folios, QR privado por ticket, pantalla pública de sala, panel de operador y métricas diarias sobre PostgreSQL en Neon desplegado en Vercel.',
+      en: 'Streamlines campus service queues with a ticket kiosk, private per-ticket QR codes, a live waiting-room display, an operator desk, and daily metrics backed by Neon PostgreSQL on Vercel.'
     },
     highlights: {
       es: [
-        'Tiempo real por SSE (/api/eventos) con reconexión automática sin polling',
-        'NIP de 4 dígitos con hash + salt, Zod, Helmet, CORS y rate limiting por IP',
-        '205 pruebas automatizadas en Vitest + Supertest (94.96% de cobertura) y CI en GitHub Actions',
-        'Frontend React 19 con lazy loading por rutas y sistema visual Swiss Modernism 2.0'
+        'Cola atómica con FOR UPDATE SKIP LOCKED, sesiones en Postgres y migraciones automáticas con pg_advisory_xact_lock',
+        'Seguridad: CSP estricta sin CDN ni inline, bloqueo persistente de login, rate limit y acceso demo de un clic sin contraseñas',
+        'QR SVG desde el servidor con token aleatorio, gráficas SVG accesibles, exportación CSV segura y jornada demo diaria por cron',
+        '36 pruebas en PHPUnit (451 aserciones), PHPStan nivel 5, smoke tests, Tailwind 4 compilado y CI en GitHub Actions'
       ],
       en: [
-        'Server-Sent Events (SSE) live updates across admin and student views without polling',
-        'Hashed 4-digit session PINs, strict Supabase RLS, Zod validation, Helmet, and rate limiting',
-        '205 automated backend tests with Vitest & Supertest (94.96% coverage) and GitHub Actions CI',
-        'Code-split React 19 frontend with Swiss Modernism 2.0 design tokens and PDF export'
+        'Atomic queue using FOR UPDATE SKIP LOCKED, Postgres-backed sessions, and auto-migrations guarded by pg_advisory_xact_lock',
+        'Security: strict CSP without CDN or inline scripts, persistent login lockout, rate limiting, and passwordless one-click demo access',
+        'Server-side SVG QR with random tracking tokens, accessible SVG charts, formula-safe CSV export, and daily cron demo workday',
+        '36 PHPUnit tests (451 assertions), PHPStan level 5, smoke checks, compiled Tailwind 4, and GitHub Actions CI'
       ]
     },
-    stack: ['React 19', 'Vite', 'Express 5', 'Supabase', 'PostgreSQL', 'PDFKit', 'Vitest', 'Render'],
+    stack: ['PHP 8.5', 'PostgreSQL', 'Neon', 'Tailwind CSS 4', 'PHPUnit', 'PHPStan', 'GitHub Actions', 'Vercel'],
     status: 'live',
     categories: ['live', 'fullstack', 'cloud'],
-    featured: true,
-    repoUrl: 'https://github.com/ferchoesty-max/LabControl-UG',
-    demoUrl: 'https://labcontrol-ug-demo.onrender.com',
-    secondaryDemoUrl: 'https://labcontrol-ug-demo.onrender.com/mesa/MESA-01',
-    secondaryDemoLabel: {
-      es: 'Vista QR Alumno (Mesa 01)',
-      en: 'Student QR View (Desk 01)'
-    }
-  },
-  {
-    id: 'pixel-voxel',
-    title: 'Pixel & Voxel',
-    subtitle: {
-      es: 'Plataforma web comercial para estudio de grabado láser e impresión 3D',
-      en: 'Commercial web platform for a laser engraving and 3D printing studio'
-    },
-    role: {
-      es: 'Desarrollador Frontend y Consultor Web (Freelance)',
-      en: 'Freelance Frontend Developer & Web Consultant'
-    },
-    summary: {
-      es: 'Sitio comercial con catálogo dinámico en TypeScript, galería con fotografía real del taller, SEO local estructurado y flujo directo de cotización hacia WhatsApp.',
-      en: 'Commercial site featuring a typed product catalog, real workshop photography gallery, structured local SEO, and direct WhatsApp quotation workflows.'
-    },
-    highlights: {
-      es: [
-        'Migrado a Next.js 16 y React 19 con catálogo, galería y datos del negocio desacoplados en src/data',
-        '19 fotografías reales en WebP (< 200 KB) con lightbox accesible y modal de cotización con trampa de foco',
-        'WCAG AA, SEO local JSON-LD y Lighthouse móvil: Performance 96, Accessibility 100, Best Practices 100 y SEO 100',
-        '11 pruebas automatizadas en Vitest + Testing Library integradas en GitHub Actions CI y despliegue en Vercel'
-      ],
-      en: [
-        'Upgraded to Next.js 16 and React 19 with typed catalog, gallery, and business modules in src/data',
-        '19 real workshop WebP photos (< 200 KB) with keyboard-accessible lightbox and focus-trapped quote modal',
-        'WCAG AA compliance, local JSON-LD SEO, and mobile Lighthouse scores: 96 Performance, 100 A11y/Best Practices/SEO',
-        '11 automated Vitest & Testing Library checks running in GitHub Actions CI, deployed on Vercel'
-      ]
-    },
-    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Vitest', 'Vercel'],
-    status: 'live',
-    categories: ['live', 'fullstack'],
-    demoUrl: 'https://pixel-and-voxel.vercel.app'
-  },
-  {
-    id: 'aulamentor-ai',
-    title: 'AulaMentor AI',
-    subtitle: {
-      es: 'Plataforma educativa adaptativa con analítica docente y backend Python',
-      en: 'Adaptive learning platform with teacher analytics and Python API'
-    },
-    role: {
-      es: 'Arquitecto Full-Stack y Líder de Backend',
-      en: 'Full-Stack Architect & Backend Lead'
-    },
-    summary: {
-      es: 'Monorepo políglota con frontend Nuxt 4 y API en Flask + Pydantic sobre Cloud Firestore, con motor de preguntas adaptativo, gestión de cursos y tablero de avance grupal.',
-      en: 'Polyglot monorepo combining a Nuxt 4 web app with a Flask + Pydantic backend on Cloud Firestore, featuring an adaptive exam engine and group analytics.'
-    },
-    highlights: {
-      es: [
-        'Demo pública de un clic (Estudiante y Docente) mediante custom tokens de Firebase Auth sin contraseñas en el repositorio',
-        'Motor adaptativo con retroalimentación determinista bajo demanda, sets de práctica de 3 preguntas y resumen ejecutivo grupal + CSV',
-        'Seguridad reforzada: cierre de auto-escalación de rol, reglas Firestore allow write: if false y límites diarios/ráfaga',
-        '59 pruebas en pytest (87.09% cobertura), Vitest, CI en GitHub Actions y despliegue dual (API + Web) en Vercel'
-      ],
-      en: [
-        'One-click public demo (Student and Teacher) powered by Firebase Auth custom tokens with zero passwords in source control',
-        'Adaptive engine with deterministic on-demand explanations, 3-question practice sets, zero-PII group summary, and CSV export',
-        'Hardened security: closed teacher role self-escalation, strict Firestore allow write: if false rules, and daily/burst limits',
-        '59 pytest tests (87.09% coverage), Vitest checks, GitHub Actions CI, and dual API + Web deployment on Vercel'
-      ]
-    },
-    stack: ['Nuxt 4', 'Python', 'Flask', 'Pydantic', 'Firestore', 'Firebase Auth', 'Pytest', 'Vercel'],
-    status: 'live',
-    categories: ['live', 'fullstack', 'cloud'],
-    repoUrl: 'https://github.com/ferchoesty-max/aulamentor-ai-demo',
-    demoUrl: 'https://aulamentor-ai.vercel.app'
+    repoUrl: 'https://github.com/ferchoesty-max/filacero-demo',
+    demoUrl: 'https://filacero-demo.vercel.app'
   },
   {
     id: 'cloudbudget',
@@ -147,34 +74,117 @@ export const PROJECTS: readonly Project[] = [
     demoUrl: 'https://cloudbudget-demo.vercel.app'
   },
   {
-    id: 'filacero',
-    title: 'FilaCero',
+    id: 'aulamentor-ai',
+    title: 'AulaMentor AI',
     subtitle: {
-      es: 'Sistema digital de gestión de turnos y ventanillas en PHP 8 y SQLite',
-      en: 'Digital queue and service-desk turn management system in PHP 8 & SQLite'
+      es: 'Plataforma educativa adaptativa con analítica docente y backend Python',
+      en: 'Adaptive learning platform with teacher analytics and Python API'
     },
     role: {
-      es: 'Desarrollador Full-Stack',
-      en: 'Full-Stack Developer'
+      es: 'Arquitecto Full-Stack y Líder de Backend',
+      en: 'Full-Stack Architect & Backend Lead'
     },
     summary: {
-      es: 'Plataforma ligera para emitir folios seguros, consultar posición en fila en tiempo real, administrar ventanillas y medir métricas diarias de atención sin dependencias pesadas.',
-      en: 'Lightweight queue platform supporting secure ticket issuance, live queue position tracking, operator desks, and daily service metrics.'
+      es: 'Monorepo políglota con frontend Nuxt 4 y API en Flask + Pydantic sobre Cloud Firestore, con motor de preguntas adaptativo, gestión de cursos y tablero de avance grupal.',
+      en: 'Polyglot monorepo combining a Nuxt 4 web app with a Flask + Pydantic backend on Cloud Firestore, featuring an adaptive exam engine and group analytics.'
     },
     highlights: {
       es: [
-        'Backend en PHP 8 + SQLite con control de estados, permisos y suite de pruebas',
-        'Panel operativo de atención y vista de métricas diarias'
+        'Demo pública de un clic (Estudiante y Docente) mediante custom tokens de Firebase Auth sin contraseñas en el repositorio',
+        'Motor adaptativo con retroalimentación determinista bajo demanda, sets de práctica de 3 preguntas y resumen ejecutivo grupal + CSV',
+        'Seguridad reforzada: cierre de auto-escalación de rol, reglas Firestore allow write: if false y límites diarios/ráfaga',
+        '59 pruebas en pytest (87.09% cobertura), Vitest, CI en GitHub Actions y despliegue dual (API + Web) en Vercel'
       ],
       en: [
-        'PHP 8 + SQLite backend with state transitions, role checks, and test suite',
-        'Operator desk panel and daily service throughput metrics'
+        'One-click public demo (Student and Teacher) powered by Firebase Auth custom tokens with zero passwords in source control',
+        'Adaptive engine with deterministic on-demand explanations, 3-question practice sets, zero-PII group summary, and CSV export',
+        'Hardened security: closed teacher role self-escalation, strict Firestore allow write: if false rules, and daily/burst limits',
+        '59 pytest tests (87.09% coverage), Vitest checks, GitHub Actions CI, and dual API + Web deployment on Vercel'
       ]
     },
-    stack: ['PHP 8', 'SQLite', 'HTML5', 'CSS3', 'JavaScript'],
-    status: 'in_polish',
-    categories: ['fullstack'],
-    repoUrl: 'https://github.com/ferchoesty-max/filacero'
+    stack: ['Nuxt 4', 'Python', 'Flask', 'Pydantic', 'Firestore', 'Firebase Auth', 'Pytest', 'Vercel'],
+    status: 'live',
+    categories: ['live', 'fullstack', 'cloud'],
+    repoUrl: 'https://github.com/ferchoesty-max/aulamentor-ai-demo',
+    demoUrl: 'https://aulamentor-ai.vercel.app'
+  },
+  {
+    id: 'pixel-voxel',
+    title: 'Pixel & Voxel',
+    subtitle: {
+      es: 'Plataforma web comercial para estudio de grabado láser e impresión 3D',
+      en: 'Commercial web platform for a laser engraving and 3D printing studio'
+    },
+    role: {
+      es: 'Desarrollador Frontend y Consultor Web (Freelance)',
+      en: 'Freelance Frontend Developer & Web Consultant'
+    },
+    summary: {
+      es: 'Sitio comercial con catálogo dinámico en TypeScript, galería con fotografía real del taller, SEO local estructurado y flujo directo de cotización hacia WhatsApp.',
+      en: 'Commercial site featuring a typed product catalog, real workshop photography gallery, structured local SEO, and direct WhatsApp quotation workflows.'
+    },
+    highlights: {
+      es: [
+        'Migrado a Next.js 16 y React 19 con catálogo, galería y datos del negocio desacoplados en src/data',
+        '19 fotografías reales en WebP (< 200 KB) con lightbox accesible y modal de cotización con trampa de foco',
+        'WCAG AA, SEO local JSON-LD y Lighthouse móvil: Performance 96, Accessibility 100, Best Practices 100 y SEO 100',
+        '11 pruebas automatizadas en Vitest + Testing Library integradas en GitHub Actions CI y despliegue en Vercel'
+      ],
+      en: [
+        'Upgraded to Next.js 16 and React 19 with typed catalog, gallery, and business modules in src/data',
+        '19 real workshop WebP photos (< 200 KB) with keyboard-accessible lightbox and focus-trapped quote modal',
+        'WCAG AA compliance, local JSON-LD SEO, and mobile Lighthouse scores: 96 Performance, 100 A11y/Best Practices/SEO',
+        '11 automated Vitest & Testing Library checks running in GitHub Actions CI, deployed on Vercel'
+      ]
+    },
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Vitest', 'Vercel'],
+    status: 'live',
+    categories: ['live', 'fullstack'],
+    demoUrl: 'https://pixel-and-voxel.vercel.app'
+  },
+  {
+    id: 'labcontrol-ug',
+    title: 'LabControl UG',
+    subtitle: {
+      es: 'Control y bitácora en tiempo real para laboratorios universitarios (Servicio Social DICIS)',
+      en: 'Real-time university lab workstation and equipment management system'
+    },
+    role: {
+      es: 'Co-autor de arquitectura y mantenedor del fork v1.0.0',
+      en: 'Architecture co-author & fork v1.0.0 maintainer'
+    },
+    summary: {
+      es: 'Digitaliza el préstamo de mesas e instrumentos de medición mediante QR por mesa, checklist de entrada/salida, NIP con hash, corte automático por bloque horario y exportación de bitácoras a PDF firmadas.',
+      en: 'Replaces paper lab logs with QR-based workstation check-ins, equipment checklists, hashed PIN locks, scheduled class-block cutoffs, and digitally signed PDF log exports.'
+    },
+    highlights: {
+      es: [
+        'Tiempo real por SSE (/api/eventos) con reconexión automática sin polling',
+        'NIP de 4 dígitos con hash + salt, Zod, Helmet, CORS y rate limiting por IP',
+        '205 pruebas automatizadas en Vitest + Supertest (94.96% de cobertura) y CI en GitHub Actions',
+        'Frontend React 19 con lazy loading por rutas y sistema visual Swiss Modernism 2.0'
+      ],
+      en: [
+        'Server-Sent Events (SSE) live updates across admin and student views without polling',
+        'Hashed 4-digit session PINs, strict Supabase RLS, Zod validation, Helmet, and rate limiting',
+        '205 automated backend tests with Vitest & Supertest (94.96% coverage) and GitHub Actions CI',
+        'Code-split React 19 frontend with Swiss Modernism 2.0 design tokens and PDF export'
+      ]
+    },
+    stack: ['React 19', 'Vite', 'Express 5', 'Supabase', 'PostgreSQL', 'PDFKit', 'Vitest', 'Render'],
+    status: 'live',
+    categories: ['live', 'fullstack', 'cloud'],
+    repoUrl: 'https://github.com/ferchoesty-max/LabControl-UG',
+    demoUrl: 'https://labcontrol-ug-demo.onrender.com/auth-lab-dicis-0',
+    demoLabel: {
+      es: 'Panel de administración',
+      en: 'Admin panel'
+    },
+    secondaryDemoUrl: 'https://labcontrol-ug-demo.onrender.com/mesa/MESA-01',
+    secondaryDemoLabel: {
+      es: 'Vista QR Alumno (Mesa 01)',
+      en: 'Student QR View (Desk 01)'
+    }
   },
   {
     id: 'gradecloud',

@@ -94,11 +94,11 @@ export function CommandPalette({
         id: 'act-demo',
         group: locale === 'es' ? 'Acciones rápidas' : 'Quick actions',
         label: locale === 'es' ? 'Abrir LabControl UG en vivo' : 'Open LabControl UG live demo',
-        hint: 'labcontrol-ug-demo.onrender.com',
+        hint: 'labcontrol-ug-demo.onrender.com/auth-lab-dicis-0',
         icon: 'action',
         run: () => {
           handleClose();
-          window.open('https://labcontrol-ug-demo.onrender.com', '_blank', 'noopener,noreferrer');
+          window.open('https://labcontrol-ug-demo.onrender.com/auth-lab-dicis-0', '_blank', 'noopener,noreferrer');
         }
       },
       {
