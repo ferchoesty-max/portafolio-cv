@@ -4,6 +4,10 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: {
+    assetsInlineLimit: (filePath) =>
+      filePath.endsWith('.woff2') || filePath.endsWith('.woff') ? false : undefined
+  },
   test: {
     environment: 'jsdom',
     globals: true,
