@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import App from '../App';
 import { PROFILE } from '../data/profile';
 import { PROJECTS } from '../data/projects';
+import { DESIGN_CREDITS } from '../data/copy';
 
 describe('Integridad de datos del portafolio', () => {
   it('incluye titulos y resumenes bilingues no vacios en todos los proyectos', () => {
@@ -47,6 +48,16 @@ describe('Integridad de datos del portafolio', () => {
       expect(PROJECTS[i]?.status).toBe('live');
     }
     expect(PROJECTS[0]?.id).toBe('filacero');
+  });
+
+  it('mantiene el orden de los proyectos en vivo', () => {
+    expect(PROJECTS.slice(0, 5).map((p) => p.id)).toEqual([
+      'filacero',
+      'cloudbudget',
+      'aulamentor-ai',
+      'pixel-voxel',
+      'labcontrol-ug'
+    ]);
   });
 
   it('apunta a rutas validas para ambos CVs en PDF', () => {
@@ -228,5 +239,65 @@ describe('Interactividad, iconos oficiales y overlays en App', () => {
     await user.click(proyectosLink);
     expect(proyectosLink).toHaveAttribute('aria-current', 'location');
     expect(contactoLink).not.toHaveAttribute('aria-current', 'location');
+  });
+
+  it('renderiza las tarjetas en orden con sus enlaces de demo correctos', () => {
+    render(<App />);
+
+    const section = document.getElementById('proyectos');
+    expect(section).not.toBeNull();
+
+    const titles = within(section!)
+      .getAllByRole('heading', { level: 3 })
+      .map((h) => h.textContent);
+    expect(titles.slice(0, 5)).toEqual(['FilaCero', 'CloudBudget', 'AulaMentor AI', 'Pixel & Voxel', 'LabControl UG']);
+
+    const hrefs = within(section!)
+      .getAllByRole('link')
+      .map((a) => a.getAttribute('href'));
+    for (const project of PROJECTS) {
+      if (project.demoUrl) {
+        expect(hrefs).toContain(project.demoUrl);
+      }
+    }
+    expect(hrefs).toContain('https://labcontrol-ug-demo.onrender.com/auth-lab-dicis-0');
+    expect(hrefs).not.toContain('https://labcontrol-ug-demo.onrender.com');
+    expect(hrefs).not.toContain('https://labcontrol-ug-demo.onrender.com/');
+  });
+
+  it('abre en modo oscuro por defecto sin preferencia guardada', () => {
+    window.localStorage.clear();
+    document.documentElement.classList.remove('dark');
+
+    render(<App />);
+
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+  });
+
+  it('acredita los archivos de Figma y la licencia CC BY 4.0 en el pie', () => {
+    render(<App />);
+
+    const footer = document.getElementById('contacto');
+    expect(footer).not.toBeNull();
+
+    const hrefs = within(footer!)
+      .getAllByRole('link')
+      .map((a) => a.getAttribute('href'));
+    expect(hrefs).toContain(DESIGN_CREDITS.licenseUrl);
+    for (const file of DESIGN_CREDITS.files) {
+      expect(hrefs).toContain(file.url);
+    }
+  });
+
+  it('respeta el orden de secciones en la barra de navegacion', () => {
+    render(<App />);
+
+    const nav = screen.getByRole('navigation', { name: /Navegación principal/i });
+    const sectionNames = within(nav)
+      .getAllByRole('link')
+      .map((a) => a.textContent?.trim() ?? '')
+      .filter((name) => ['Proyectos', 'Stack', 'Trayectoria', 'Contacto'].includes(name));
+
+    expect(sectionNames).toEqual(['Proyectos', 'Stack', 'Trayectoria', 'Contacto']);
   });
 });

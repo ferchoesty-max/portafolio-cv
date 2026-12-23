@@ -67,39 +67,39 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="min-h-screen overflow-x-clip bg-bg text-ink">
-      <ScrollProgress />
-      <Navbar
-        locale={locale}
-        theme={theme}
-        onToggleLocale={toggleLocale}
-        onToggleTheme={toggleTheme}
-        onOpenPalette={() => setPaletteOpen(true)}
-      />
-      <main>
-        <Hero locale={locale} />
-        <StatementMoment locale={locale} />
-        <ProjectsSection locale={locale} onSelectProject={setSelectedProject} />
-        <SkillsSection locale={locale} />
-        <ExperienceSection locale={locale} />
-      </main>
-      <ContactFooter locale={locale} />
+      <div className="min-h-screen overflow-x-clip bg-bg text-ink">
+        <ScrollProgress />
+        <Navbar
+          locale={locale}
+          theme={theme}
+          onToggleLocale={toggleLocale}
+          onToggleTheme={toggleTheme}
+          onOpenPalette={() => setPaletteOpen(true)}
+        />
+        <main>
+          <Hero locale={locale} />
+          <StatementMoment locale={locale} />
+          <ProjectsSection locale={locale} onSelectProject={setSelectedProject} />
+          <SkillsSection locale={locale} />
+          <ExperienceSection locale={locale} />
+        </main>
+        <ContactFooter locale={locale} />
 
-      <ProjectModal
-        project={selectedProject}
-        locale={locale}
-        onClose={() => setSelectedProject(null)}
-      />
-      <CommandPalette
-        open={paletteOpen}
-        locale={locale}
-        theme={theme}
-        onClose={() => setPaletteOpen(false)}
-        onToggleLocale={toggleLocale}
-        onToggleTheme={toggleTheme}
-        onSelectProject={setSelectedProject}
-      />
-    </div>
+        <ProjectModal
+          project={selectedProject}
+          locale={locale}
+          onClose={() => setSelectedProject(null)}
+        />
+        <CommandPalette
+          open={paletteOpen}
+          locale={locale}
+          theme={theme}
+          onClose={() => setPaletteOpen(false)}
+          onToggleLocale={toggleLocale}
+          onToggleTheme={toggleTheme}
+          onSelectProject={setSelectedProject}
+        />
+      </div>
     </MotionConfig>
   );
 }
