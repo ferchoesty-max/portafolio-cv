@@ -22,6 +22,11 @@ const FADE = {
 };
 
 export function ExperienceSection({ locale }: ExperienceSectionProps) {
+  const certCount = CERTIFICATIONS.length;
+  const lgFill = (3 - (certCount % 3)) % 3;
+  const smFill = (2 - (certCount % 2)) % 2;
+  const fillerCount = Math.max(lgFill, smFill);
+
   return (
     <section id="trayectoria" className="border-t border-line py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -115,6 +120,13 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
                 </p>
                 {cert.detail && <p className="mt-2 text-xs text-muted">{cert.detail[locale]}</p>}
               </li>
+            ))}
+            {Array.from({ length: fillerCount }, (_, i) => (
+              <li
+                key={`cert-filler-${i}`}
+                aria-hidden="true"
+                className={`hidden bg-bg ${i < smFill ? 'sm:block' : 'sm:hidden'} ${i < lgFill ? 'lg:block' : 'lg:hidden'}`}
+              />
             ))}
           </ul>
         </motion.div>

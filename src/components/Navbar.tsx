@@ -75,11 +75,15 @@ export function Navbar({
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <a href="#inicio" className="group flex min-w-0 items-center gap-2.5 text-ink transition-colors hover:text-accent">
+        <a
+          href="#inicio"
+          aria-label={PROFILE.shortName}
+          className="group flex min-w-0 items-center gap-2.5 text-ink transition-colors hover:text-accent"
+        >
           <span className="font-display inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent text-sm font-bold text-accent-ink transition-transform duration-150 group-hover:scale-105">
             {PROFILE.initials}
           </span>
-          <span className="font-display truncate text-sm font-bold tracking-tight sm:text-base">
+          <span className="font-display hidden truncate text-sm font-bold tracking-tight min-[420px]:block sm:text-base">
             {PROFILE.shortName}
           </span>
         </a>
