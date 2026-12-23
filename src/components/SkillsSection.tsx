@@ -4,6 +4,7 @@ import { Globe2 } from 'lucide-react';
 import { PROFILE, SKILL_GROUPS } from '../data/profile';
 import { PROJECTS } from '../data/projects';
 import { UI_COPY } from '../data/copy';
+import { SectionHeading } from './SectionHeading';
 import { TechIcon } from './TechIcon';
 import type { Locale } from '../types/portfolio';
 
@@ -23,147 +24,140 @@ function countProjectsUsing(skillName: string): number {
   ).length;
 }
 
+const ICON_TILE =
+  'inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-line-strong bg-linear-to-b from-surface-2 to-bg text-accent';
+const FILTER_BTN =
+  'relative inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-[10px] px-3.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2';
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 export function SkillsSection({ locale }: SkillsSectionProps) {
   const [category, setCategory] = useState<SkillCategoryFilter>('all');
 
-  const visibleItems = useMemo(() => {
-    const groups =
-      category === 'all' ? SKILL_GROUPS : SKILL_GROUPS.filter((g) => g.id === category);
+  const visibleGroups = useMemo(
+    () => (category === 'all' ? SKILL_GROUPS : SKILL_GROUPS.filter((g) => g.id === category)),
+    [category]
+  );
 
-    return groups.flatMap((group) =>
-      group.items.map((item) => ({
-        name: item,
-        groupLabel: group.label[locale],
-        projectCount: countProjectsUsing(item)
-      }))
-    );
-  }, [category, locale]);
+  const filters: { id: SkillCategoryFilter; label: string }[] = [
+    { id: 'all', label: locale === 'es' ? 'Todo' : 'All' },
+    ...SKILL_GROUPS.map((g) => ({ id: g.id as SkillCategoryFilter, label: g.label[locale] }))
+  ];
 
   return (
-    <section id="stack" className="py-16 sm:py-20">
+    <section id="stack" className="border-t border-line py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start gap-6">
-          <div>
-            <p className="font-mono-tech text-xs font-semibold tracking-wider text-blue-700 dark:text-blue-400">
-              {UI_COPY.skills.eyebrow[locale]}
-            </p>
-            <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-white">
-              {UI_COPY.skills.heading[locale]}
-            </h2>
-          </div>
+        <SectionHeading eyebrow={UI_COPY.skills.eyebrow[locale]} title={UI_COPY.skills.heading[locale]} />
 
+        <div className="mt-10 flex justify-center">
           <div
-            className="no-scrollbar inline-flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-2xl border border-[var(--border)] bg-white p-1.5 shadow-2xs dark:bg-[#111520]"
+            className="no-scrollbar inline-flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-2xl border border-line bg-surface p-1.5"
             role="group"
             aria-label={UI_COPY.skills.eyebrow[locale]}
           >
-            <button
-              type="button"
-              onClick={() => setCategory('all')}
-              aria-pressed={category === 'all'}
-              className={`relative min-h-[38px] shrink-0 whitespace-nowrap rounded-xl px-3.5 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset ${
-                category === 'all'
-                  ? 'text-white'
-                  : 'text-zinc-600 hover:text-zinc-950 dark:text-slate-300 dark:hover:text-white'
-              }`}
-            >
-              {category === 'all' && (
-                <motion.span
-                  layoutId="skill-filter-pill"
-                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-xl bg-[#0b0d12] dark:bg-blue-600"
-                />
-              )}
-              <span className="relative z-10">{locale === 'es' ? 'Todo' : 'All'}</span>
-            </button>
-            {SKILL_GROUPS.map((group) => {
-              const selected = category === group.id;
+            {filters.map((filter) => {
+              const selected = category === filter.id;
               return (
                 <button
-                  key={group.id}
+                  key={filter.id}
                   type="button"
-                  onClick={() => setCategory(group.id as SkillCategoryFilter)}
+                  onClick={() => setCategory(filter.id)}
                   aria-pressed={selected}
-                  className={`relative min-h-[38px] shrink-0 whitespace-nowrap rounded-xl px-3.5 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset ${
-                    selected
-                      ? 'text-white'
-                      : 'text-zinc-600 hover:text-zinc-950 dark:text-slate-300 dark:hover:text-white'
-                  }`}
+                  className={`${FILTER_BTN} ${selected ? 'text-accent-ink' : 'text-muted hover:text-ink'}`}
                 >
                   {selected && (
                     <motion.span
                       layoutId="skill-filter-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-[#0b0d12] dark:bg-blue-600"
+                      className="absolute inset-0 rounded-[10px] bg-accent"
                     />
                   )}
-                  <span className="relative z-10">{group.label[locale]}</span>
+                  <span className="relative z-10">{filter.label}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-          {visibleItems.map((skill) => {
-            const isAws = skill.name.toLowerCase() === 'aws';
-            return (
-              <div
-                key={`${skill.groupLabel}-${skill.name}`}
-                className="tactile-press flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-white p-4 shadow-2xs hover:border-blue-300 hover:shadow-sm dark:bg-[#111520] dark:hover:border-blue-500/60"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <span
-                    className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200/80 bg-[var(--bg)] p-2 dark:border-slate-700/80 ${
-                      isAws ? 'dark:bg-slate-100' : 'dark:bg-[#161b28]'
-                    }`}
-                  >
-                    <TechIcon name={skill.name} size={22} />
-                  </span>
-                  {skill.projectCount > 0 && (
-                    <span
-                      className="font-mono-tech rounded-md bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-300"
-                      title={
-                        locale === 'es'
-                          ? `Usado en ${skill.projectCount} proyecto(s)`
-                          : `Used in ${skill.projectCount} project(s)`
-                      }
-                    >
-                      {skill.projectCount}x
-                    </span>
-                  )}
-                </div>
-
-                <div className="mt-3">
-                  <div className="text-xs font-bold text-zinc-950 dark:text-white">{skill.name}</div>
-                  <div className="font-mono-tech mt-0.5 truncate text-[10px] text-zinc-500 dark:text-slate-400">
-                    {skill.groupLabel}
-                  </div>
-                </div>
+        <motion.div
+          key={category}
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.45, ease: EASE }}
+          className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2"
+        >
+          {visibleGroups.map((group) => (
+            <div key={group.id} className="min-w-0 bg-bg p-6 transition-colors hover:bg-surface sm:p-8">
+              <div className="flex items-center gap-4">
+                <span className={ICON_TILE}>
+                  <TechIcon name={group.items[0] ?? group.label.en} size={24} />
+                </span>
+                <h3 className="font-display text-lg text-ink">{group.label[locale]}</h3>
               </div>
-            );
-          })}
-        </div>
+              <ul className="mt-5 flex flex-wrap gap-1.5">
+                {group.items.map((item) => {
+                  const count = countProjectsUsing(item);
+                  const usedText =
+                    count > 0
+                      ? locale === 'es'
+                        ? `Usado en ${count} proyecto(s)`
+                        : `Used in ${count} project(s)`
+                      : '';
+                  return (
+                    <li
+                      key={item}
+                      title={usedText || undefined}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2 px-3 py-1 text-xs font-medium text-ink"
+                    >
+                      <TechIcon name={item} size={14} />
+                      <span>{item}</span>
+                      {count > 0 && (
+                        <>
+                          <span
+                            className="font-mono-tech rounded-full bg-accent/10 px-1.5 text-[10px] text-accent"
+                            aria-hidden="true"
+                          >
+                            {count}x
+                          </span>
+                          <span className="sr-only">{usedText}</span>
+                        </>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+          {visibleGroups.length % 2 === 1 && <div aria-hidden="true" className="hidden bg-bg sm:block" />}
+        </motion.div>
 
-        <div className="mt-8 rounded-2xl border border-[var(--border)] bg-white p-6 shadow-2xs dark:bg-[#111520]">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-2 text-sm font-bold text-zinc-950 dark:text-white">
-              <Globe2 className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-              <h3>{UI_COPY.skills.languagesTitle[locale]}</h3>
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.45, ease: EASE }}
+          className="mt-6 rounded-2xl border border-line bg-surface p-6 sm:p-8"
+        >
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-4">
+              <span className={ICON_TILE}>
+                <Globe2 className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h3 className="font-display text-lg text-ink">{UI_COPY.skills.languagesTitle[locale]}</h3>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <ul className="flex flex-wrap gap-2">
               {PROFILE.languages.map((lang) => (
-                <div
+                <li
                   key={lang.name.en}
-                  className="rounded-xl border border-zinc-200 bg-[var(--bg)] px-4 py-2 text-xs text-zinc-700 dark:border-slate-700/80 dark:bg-[#161b28] dark:text-slate-300"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2 px-3 py-1 text-xs"
                 >
-                  <span className="font-bold text-zinc-950 dark:text-white">{lang.name[locale]}:</span>{' '}
-                  <span>{lang.level[locale]}</span>
-                </div>
+                  <span className="font-semibold text-ink">{lang.name[locale]}:</span>
+                  <span className="text-muted">{lang.level[locale]}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

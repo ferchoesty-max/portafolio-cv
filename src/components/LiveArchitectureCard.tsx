@@ -128,27 +128,27 @@ export function LiveArchitectureCard({ locale }: { locale: Locale }) {
   return (
     <div
       onMouseMove={handleMouseMove}
-      className="spotlight-card bg-obsidian-grid w-full min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-[#0b0d12] p-4 text-slate-100 shadow-xl sm:p-6 dark:border-slate-700/80 dark:bg-[#0f131d] dark:shadow-2xl dark:shadow-black/40"
+      className="spotlight-card bg-obsidian-grid w-full min-w-0 overflow-hidden rounded-2xl border border-line bg-surface p-4 text-ink sm:p-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/90 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
         <div className="flex items-center gap-2">
           <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
           </span>
-          <span className="font-mono-tech text-[11px] font-medium text-emerald-400">
+          <span className="font-mono-tech text-[11px] font-medium text-accent">
             {current.endpoint}
           </span>
         </div>
 
-        <span className="font-mono-tech inline-flex items-center gap-1.5 rounded-md border border-slate-700/80 bg-slate-900/90 px-2.5 py-1 text-[11px] font-medium text-slate-300">
-          <ShieldCheck className="h-3.5 w-3.5 text-blue-400" aria-hidden="true" />
+        <span className="font-mono-tech inline-flex items-center gap-1.5 rounded-md border border-line bg-bg px-2.5 py-1 text-[11px] font-medium text-muted">
+          <ShieldCheck className="h-3.5 w-3.5 text-accent-2" aria-hidden="true" />
           {current.metric[locale]}
         </span>
       </div>
 
       <div
-        className="mt-4 flex flex-wrap gap-1.5 rounded-xl border border-slate-800 bg-slate-900/70 p-1"
+        className="mt-4 flex flex-wrap gap-1.5 rounded-xl border border-line bg-bg p-1"
         role="tablist"
         aria-label={locale === 'es' ? 'Vistas de arquitectura' : 'Architecture views'}
       >
@@ -162,14 +162,14 @@ export function LiveArchitectureCard({ locale }: { locale: Locale }) {
               aria-selected={selected}
               onClick={() => setActiveTab(tab.id)}
               className={`relative flex-1 rounded-lg px-2.5 py-2 text-xs font-semibold transition-colors ${
-                selected ? 'text-white' : 'text-slate-400 hover:text-slate-200'
+                selected ? 'text-accent-ink' : 'text-muted hover:text-ink'
               }`}
             >
               {selected && (
                 <motion.span
                   layoutId="arch-tab"
                   transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-lg bg-blue-600"
+                  className="absolute inset-0 rounded-lg bg-accent"
                 />
               )}
               <span className="relative z-10 whitespace-nowrap">{tab.tabLabel[locale]}</span>
@@ -189,25 +189,25 @@ export function LiveArchitectureCard({ locale }: { locale: Locale }) {
         >
           {current.nodes.map((node, idx) => (
             <div key={node.title}>
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#131720] px-4 py-3 transition-colors hover:border-slate-700">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-line bg-bg px-4 py-3 transition-colors hover:border-line-strong">
                 <div className="flex min-w-0 items-center gap-3">
                   <div className="flex shrink-0 items-center -space-x-1.5">
                     {node.icons.map((iconName) => (
                       <span
                         key={iconName}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700/80 bg-[#1a202c] p-1.5 shadow-xs"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line-strong bg-surface-2 p-1.5"
                         title={iconName}
                       >
-                        <TechIcon name={iconName} size={18} surface="dark" />
+                        <TechIcon name={iconName} size={18} />
                       </span>
                     ))}
                   </div>
                   <div className="min-w-0">
-                    <div className="truncate text-sm font-semibold text-white">{node.title}</div>
-                    <div className="font-mono-tech truncate text-[11px] text-slate-400">{node.sub}</div>
+                    <div className="truncate text-sm font-semibold text-ink">{node.title}</div>
+                    <div className="font-mono-tech truncate text-[11px] text-muted">{node.sub}</div>
                   </div>
                 </div>
-                <span className="font-mono-tech shrink-0 rounded border border-slate-700 bg-slate-900 px-2 py-0.5 text-[10px] font-semibold text-blue-300">
+                <span className="font-mono-tech shrink-0 rounded border border-line-strong bg-surface-2 px-2 py-0.5 text-[10px] font-semibold text-accent-2">
                   {node.badge}
                 </span>
               </div>
@@ -215,8 +215,8 @@ export function LiveArchitectureCard({ locale }: { locale: Locale }) {
               {idx < current.nodes.length - 1 && (
                 <div className="flex justify-center py-0.5" aria-hidden="true">
                   <svg width="24" height="18" viewBox="0 0 24 18" fill="none">
-                    <line x1="12" y1="0" x2="12" y2="18" stroke="#1e293b" strokeWidth="2" />
-                    <line x1="12" y1="0" x2="12" y2="18" stroke="#3b82f6" strokeWidth="2" className="flow-wire" />
+                    <line x1="12" y1="0" x2="12" y2="18" stroke="currentColor" strokeWidth="2" className="text-line-strong" />
+                    <line x1="12" y1="0" x2="12" y2="18" stroke="currentColor" strokeWidth="2" className="flow-wire text-accent" />
                   </svg>
                 </div>
               )}
@@ -225,15 +225,15 @@ export function LiveArchitectureCard({ locale }: { locale: Locale }) {
         </motion.div>
       </AnimatePresence>
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/90 pt-4">
-        <span className="font-mono-tech text-[11px] text-slate-400">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4">
+        <span className="font-mono-tech text-[11px] text-muted">
           {current.footerNote[locale]}
         </span>
         <a
           href="https://labcontrol-ug-demo.onrender.com/auth-lab-dicis-0"
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-1 text-xs font-semibold text-blue-400 transition-colors hover:text-blue-300"
+          className="group inline-flex items-center gap-1 text-xs font-semibold text-accent transition-colors hover:text-accent-hover"
         >
           <span>{locale === 'es' ? 'Abrir demo' : 'Open demo'}</span>
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />

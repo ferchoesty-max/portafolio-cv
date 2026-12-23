@@ -22,134 +22,137 @@ const HERO_LOGOS = [
   'Arch Linux'
 ] as const;
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+const RINGS = Array.from({ length: 18 }, (_, i) => i);
+
+function fadeUp(delay: number) {
+  return {
+    initial: { opacity: 0, y: 12 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.5, delay, ease: EASE }
+  };
+}
+
 export function Hero({ locale }: HeroProps) {
   return (
-    <section id="inicio" className="bg-editorial-dots border-b border-[var(--border)] py-12 sm:py-20">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-        <div className="min-w-0 lg:col-span-7">
+    <section id="inicio" className="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1400 900"
+        className="pointer-events-none absolute top-1/2 left-1/2 w-[1400px] max-w-none -translate-x-1/2 -translate-y-1/2 text-line-strong opacity-40"
+      >
+        {RINGS.map((i) => (
+          <ellipse
+            key={i}
+            cx="700"
+            cy="450"
+            rx={120 + i * 36}
+            ry={60 + i * 22}
+            transform={`rotate(${-18 + i * 1.6} 700 450)`}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+        ))}
+      </svg>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,var(--color-bg)_75%)]"
+      />
+
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <motion.div {...fadeUp(0)} className="flex justify-center">
+            <span className="font-display inline-flex h-[104px] w-[104px] items-center justify-center rounded-full border border-line-strong bg-surface text-3xl text-ink ring-1 ring-accent/40 ring-offset-4 ring-offset-bg">
+              {PROFILE.initials}
+            </span>
+          </motion.div>
+
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold leading-snug text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300"
+            {...fadeUp(0.06)}
+            className="mt-6 inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-medium leading-snug text-ink"
           >
-            <span className="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true" />
+            <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
             <span>{PROFILE.availability[locale]}</span>
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display mt-5 text-3xl font-bold tracking-tight text-zinc-950 sm:text-5xl sm:leading-[1.08] dark:text-white"
+            {...fadeUp(0.1)}
+            className="font-display mt-5 text-4xl font-bold tracking-tight text-ink sm:text-6xl"
           >
             {PROFILE.fullName}
           </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-4 text-lg font-semibold text-zinc-800 sm:text-xl dark:text-slate-200"
-          >
+          <motion.p {...fadeUp(0.16)} className="mt-4 text-lg text-muted sm:text-xl">
             {PROFILE.headline[locale]}
           </motion.p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-slate-300"
-          >
-            {PROFILE.summary[locale]}
-          </motion.p>
-
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 flex flex-wrap items-center gap-4 text-sm text-zinc-600 dark:text-slate-300"
+            {...fadeUp(0.22)}
+            className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted"
           >
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-4 w-4 text-zinc-500 dark:text-slate-400" aria-hidden="true" />
+              <MapPin className="h-4 w-4" aria-hidden="true" />
               {PROFILE.location[locale]}
             </span>
             <a
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-medium text-zinc-800 transition-colors hover:text-blue-600 dark:text-slate-200 dark:hover:text-blue-400"
+              className="inline-flex items-center gap-1.5 font-medium text-ink transition-colors hover:text-accent"
             >
               <TechIcon name="GitHub" size={16} />
               <span>github.com/{PROFILE.githubHandle}</span>
             </a>
             <a
               href={`mailto:${PROFILE.email}`}
-              className="inline-flex items-center gap-1.5 font-medium text-zinc-800 transition-colors hover:text-blue-600 dark:text-slate-200 dark:hover:text-blue-400"
+              className="inline-flex items-center gap-1.5 font-medium text-ink transition-colors hover:text-accent"
             >
-              <Mail className="h-4 w-4 text-zinc-500 dark:text-slate-400" aria-hidden="true" />
-              <span>{PROFILE.email}</span>
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              <span className="break-all">{PROFILE.email}</span>
             </a>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-7 flex flex-wrap items-center gap-3"
-          >
-            <a
-              href="#proyectos"
-              className="tactile-press group inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
-            >
-              <span>{UI_COPY.hero.viewProjects[locale]}</span>
-              <ArrowDownRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5" aria-hidden="true" />
-            </a>
-
+          <motion.div {...fadeUp(0.28)} className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <a
               href={PROFILE.cvFiles[locale]}
               target="_blank"
               rel="noopener noreferrer"
-              className="tactile-press inline-flex min-h-[46px] items-center gap-2.5 rounded-xl border border-[var(--border-strong)] bg-white px-5 text-sm font-semibold text-zinc-900 shadow-xs hover:border-zinc-400 dark:bg-[#111520] dark:text-slate-100 dark:hover:border-slate-500"
+              className="tactile-press inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-line-strong bg-surface px-5 text-sm font-semibold text-ink hover:border-accent"
             >
               <TechIcon name="PDF" size={18} />
               <span>{UI_COPY.hero.downloadCv[locale]}</span>
             </a>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 border-t border-[var(--border)] pt-5"
-          >
-            <p className="font-mono-tech mb-3 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase dark:text-slate-400">
-              {locale === 'es' ? 'Herramientas principales' : 'Core engineering stack'}
-            </p>
-            <div className="flex flex-wrap items-center gap-2">
-              {HERO_LOGOS.map((tech) => (
-                <div
-                  key={tech}
-                  title={tech}
-                  className="tactile-press inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border)] bg-white px-3 shadow-2xs hover:border-blue-300 dark:bg-[#111520] dark:hover:border-blue-500/60"
-                >
-                  <TechIcon name={tech} size={18} />
-                  <span className="text-xs font-medium text-zinc-800 dark:text-slate-200">{tech}</span>
-                </div>
-              ))}
-            </div>
+            <a
+              href="#proyectos"
+              className="tactile-press group inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-accent px-5 text-sm font-semibold text-accent-ink hover:bg-accent-hover"
+            >
+              <span>{UI_COPY.hero.viewProjects[locale]}</span>
+              <ArrowDownRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5" aria-hidden="true" />
+            </a>
           </motion.div>
         </div>
-
-        <motion.aside
-          initial={{ opacity: 0, scale: 0.98, y: 16 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-          className="min-w-0 lg:col-span-5"
-        >
-          <LiveArchitectureCard locale={locale} />
-        </motion.aside>
       </div>
+
+      <motion.div {...fadeUp(0.34)} className="relative mt-16">
+        <p className="font-mono-tech absolute top-0 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-full border border-line-strong bg-bg px-4 py-1 text-[11px] font-semibold tracking-wider whitespace-nowrap text-muted uppercase">
+          {locale === 'es' ? 'Herramientas principales' : 'Core engineering stack'}
+        </p>
+        <div className="border-y border-line bg-surface/60 px-4 py-8">
+          <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-6 gap-y-3">
+            {HERO_LOGOS.map((tech) => (
+              <div key={tech} title={tech} className="inline-flex items-center gap-2">
+                <TechIcon name={tech} size={20} />
+                <span className="text-sm font-medium text-ink">{tech}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </motion.div>
+
+      <motion.div {...fadeUp(0.4)} className="relative mx-auto mt-12 max-w-3xl px-4 sm:px-6">
+        <LiveArchitectureCard locale={locale} />
+      </motion.div>
     </section>
   );
 }

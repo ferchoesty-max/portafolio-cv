@@ -35,6 +35,10 @@ export const UI_COPY = {
       }
     ]
   },
+  about: {
+    eyebrow: { es: 'SOBRE MÍ', en: 'ABOUT ME' },
+    heading: { es: 'Sobre mí', en: 'About me' }
+  },
   projects: {
     eyebrow: { es: 'PORTAFOLIO DE INGENIERÍA', en: 'ENGINEERING PORTFOLIO' },
     heading: { es: 'Sistemas construidos y en evolución', en: 'Systems shipped & in active polish' },
@@ -90,6 +94,19 @@ export const UI_COPY = {
     rights: {
       es: 'Construido con React 19, TypeScript estrictamente tipado y Tailwind CSS v4.',
       en: 'Built with React 19, strict TypeScript, and Tailwind CSS v4.'
-    }
+    },
+    credits: {
+      es: 'Diseño adaptado de dos archivos de Figma Community con licencia CC BY 4.0:',
+      en: 'Design adapted from two Figma Community files licensed under CC BY 4.0:'
+    },
+    licenseLabel: { es: 'Licencia CC BY 4.0', en: 'CC BY 4.0 license' }
   }
+} as const;
+
+export const DESIGN_CREDITS = {
+  licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+  files: [
+    { title: 'Developer Portfolio Design', url: 'https://www.figma.com/design/L5fjm2u1Hzm74G4tmXwORg/Developer-Portfolio-Design--Community-' },
+    { title: 'Digital Agency Company Website UI Design Template in Dark Theme', url: 'https://www.figma.com/design/qmEptXXYVhM4WyQUn9zkRg/Digital-Agency-Company-Website-UI-Design-Template-in-Dark-Theme---FREE-Editable----Community-' }
+  ]
 } as const;

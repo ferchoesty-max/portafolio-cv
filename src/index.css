@@ -1,36 +1,64 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Fonts are self-hosted variable fonts; @theme values are emitted as :root variables. */
+@theme {
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Utility colors: bg-surface, text-muted, border-line, bg-accent text-accent-ink, ... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-2: var(--accent-2);
+}
+
 :root {
   color-scheme: light;
-  --bg: #f7f6f2;
-  --surface: #ffffff;
-  --surface-subtle: #f1efe9;
-  --obsidian: #0b0d12;
-  --obsidian-card: #131720;
-  --ink: #0b0d12;
-  --muted: #52525b;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --live: #10b981;
-  --border: #e4e2dc;
-  --border-strong: #d4d1c8;
-  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --bg: #F6F5F1;
+  --surface: #FFFFFF;
+  --surface-2: #EFEDE7;
+  --surface-subtle: #EFEDE7;
+  --border: #E4E2DC;
+  --border-strong: #D4D1C8;
+  --ink: #18181B;
+  --muted: #52525B;
+  --accent: #3F6212;
+  --accent-hover: #365314;
+  --accent-ink: #FFFFFF;
+  --accent-2: #0369A1;
+  --live: #15803D;
+  --obsidian: #0E0F11;
+  --obsidian-card: #17181B;
 }
 
 .dark {
-  --bg: #090b10;
-  --surface: #111520;
-  --surface-subtle: #161b28;
-  --obsidian: #0f131d;
-  --obsidian-card: #161c2a;
-  --ink: #f8fafc;
-  --muted: #a1a1aa;
-  --border: #1e2536;
-  --border-strong: #2e384f;
   color-scheme: dark;
+  --bg: #0E0F11;
+  --surface: #17181B;
+  --surface-2: #1F2024;
+  --surface-subtle: #1F2024;
+  --border: #26272C;
+  --border-strong: #34363C;
+  --ink: #F4F4F5;
+  --muted: #A1A1AA;
+  --accent: #C4F26A;
+  --accent-hover: #D4F78C;
+  --accent-ink: #0E0F11;
+  --accent-2: #7DD3FC;
+  --live: #C4F26A;
+  --obsidian: #0E0F11;
+  --obsidian-card: #17181B;
 }
 
 html {
@@ -58,6 +86,11 @@ h3,
   font-variant-numeric: tabular-nums;
 }
 
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
 button,
 a,
 [role="button"] {
@@ -78,6 +111,15 @@ a,
   background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
 }
 
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(244, 244, 245, 0.07) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+:root:not(.dark) .bg-dot-grid {
+  background-image: radial-gradient(rgba(24, 24, 27, 0.08) 1px, transparent 1.2px);
+}
+
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -92,6 +134,12 @@ a,
     linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 32px 32px;
+}
+
+:root:not(.dark) .bg-obsidian-grid {
+  background-image:
+    linear-gradient(to right, rgba(24, 24, 27, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.05) 1px, transparent 1px);
 }
 
 .tactile-press {
@@ -125,7 +173,7 @@ a,
     pointer-events: none;
     background: radial-gradient(
       420px circle at var(--mx, 50%) var(--my, 30%),
-      rgba(59, 130, 246, 0.14),
+      rgba(196, 242, 106, 0.10),
       transparent 70%
     );
     opacity: 0;

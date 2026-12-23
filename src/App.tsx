@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Hero } from './components/Hero';
@@ -14,7 +15,7 @@ import type { Locale, Project, Theme } from './types/portfolio';
 const THEME_STORAGE_KEY = 'portfolio-theme';
 
 function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return 'dark';
   try {
     const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === 'dark' || saved === 'light') {
@@ -23,7 +24,7 @@ function getInitialTheme(): Theme {
   } catch {
     // Ignore storage access failures in restricted environments
   }
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return 'dark';
 }
 
 export default function App() {
@@ -65,38 +66,40 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[var(--bg)] text-[var(--ink)]">
-      <ScrollProgress />
-      <Navbar
-        locale={locale}
-        theme={theme}
-        onToggleLocale={toggleLocale}
-        onToggleTheme={toggleTheme}
-        onOpenPalette={() => setPaletteOpen(true)}
-      />
-      <main>
-        <Hero locale={locale} />
-        <StatementMoment locale={locale} />
-        <ProjectsSection locale={locale} onSelectProject={setSelectedProject} />
-        <ExperienceSection locale={locale} />
-        <SkillsSection locale={locale} />
-      </main>
-      <ContactFooter locale={locale} />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen overflow-x-clip bg-bg text-ink">
+        <ScrollProgress />
+        <Navbar
+          locale={locale}
+          theme={theme}
+          onToggleLocale={toggleLocale}
+          onToggleTheme={toggleTheme}
+          onOpenPalette={() => setPaletteOpen(true)}
+        />
+        <main>
+          <Hero locale={locale} />
+          <StatementMoment locale={locale} />
+          <ProjectsSection locale={locale} onSelectProject={setSelectedProject} />
+          <SkillsSection locale={locale} />
+          <ExperienceSection locale={locale} />
+        </main>
+        <ContactFooter locale={locale} />
 
-      <ProjectModal
-        project={selectedProject}
-        locale={locale}
-        onClose={() => setSelectedProject(null)}
-      />
-      <CommandPalette
-        open={paletteOpen}
-        locale={locale}
-        theme={theme}
-        onClose={() => setPaletteOpen(false)}
-        onToggleLocale={toggleLocale}
-        onToggleTheme={toggleTheme}
-        onSelectProject={setSelectedProject}
-      />
-    </div>
+        <ProjectModal
+          project={selectedProject}
+          locale={locale}
+          onClose={() => setSelectedProject(null)}
+        />
+        <CommandPalette
+          open={paletteOpen}
+          locale={locale}
+          theme={theme}
+          onClose={() => setPaletteOpen(false)}
+          onToggleLocale={toggleLocale}
+          onToggleTheme={toggleTheme}
+          onSelectProject={setSelectedProject}
+        />
+      </div>
+    </MotionConfig>
   );
 }
