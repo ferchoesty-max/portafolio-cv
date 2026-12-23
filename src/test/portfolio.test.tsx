@@ -138,29 +138,29 @@ describe('Interactividad, iconos oficiales y overlays en App', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    expect(document.documentElement.classList.contains('dark')).toBe(false);
-
-    const themeButtons = screen.getAllByRole('button', { name: /Cambiar a modo oscuro/i });
-    expect(themeButtons[0]).toBeDefined();
-    await user.click(themeButtons[0]!);
-
     expect(document.documentElement.classList.contains('dark')).toBe(true);
-    expect(window.localStorage.getItem('portfolio-theme')).toBe('dark');
 
     const lightButtons = screen.getAllByRole('button', { name: /Cambiar a modo claro/i });
+    expect(lightButtons[0]).toBeDefined();
     await user.click(lightButtons[0]!);
 
     expect(document.documentElement.classList.contains('dark')).toBe(false);
     expect(window.localStorage.getItem('portfolio-theme')).toBe('light');
 
-    const paletteButtons = screen.getAllByRole('button', { name: /Abrir buscador rápido/i });
-    await user.click(paletteButtons[0]!);
-    const dialog = await screen.findByRole('dialog');
-    const paletteThemeBtn = within(dialog).getByRole('button', { name: /Cambiar a modo oscuro/i });
-    await user.click(paletteThemeBtn);
+    const darkButtons = screen.getAllByRole('button', { name: /Cambiar a modo oscuro/i });
+    await user.click(darkButtons[0]!);
 
     expect(document.documentElement.classList.contains('dark')).toBe(true);
     expect(window.localStorage.getItem('portfolio-theme')).toBe('dark');
+
+    const paletteButtons = screen.getAllByRole('button', { name: /Abrir buscador rápido/i });
+    await user.click(paletteButtons[0]!);
+    const dialog = await screen.findByRole('dialog');
+    const paletteThemeBtn = within(dialog).getByRole('button', { name: /Cambiar a modo claro/i });
+    await user.click(paletteThemeBtn);
+
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+    expect(window.localStorage.getItem('portfolio-theme')).toBe('light');
   });
 
   it('abre el Command Palette y filtra comandos', async () => {

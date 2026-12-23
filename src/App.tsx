@@ -14,7 +14,7 @@ import type { Locale, Project, Theme } from './types/portfolio';
 const THEME_STORAGE_KEY = 'portfolio-theme';
 
 function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return 'dark';
   try {
     const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === 'dark' || saved === 'light') {
@@ -23,7 +23,7 @@ function getInitialTheme(): Theme {
   } catch {
     // Ignore storage access failures in restricted environments
   }
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return 'dark';
 }
 
 export default function App() {

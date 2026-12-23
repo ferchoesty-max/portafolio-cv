@@ -39,3 +39,12 @@ npm run build
 ## Actualizar proyectos al cerrar cada sprint
 
 Edita `src/data/projects.ts` para cambiar el `status` (`live`, `in_polish`, `repository`), añadir `demoUrl` tras el deploy y actualizar los highlights verificables.
+
+## Créditos de diseño
+
+El rediseño de 2026 adapta dos archivos de Figma Community publicados bajo la [licencia CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
+
+- [Developer Portfolio Design](https://www.figma.com/design/L5fjm2u1Hzm74G4tmXwORg/Developer-Portfolio-Design--Community-)
+- [Digital Agency Company Website UI Design Template in Dark Theme](https://www.figma.com/design/qmEptXXYVhM4WyQUn9zkRg/Digital-Agency-Company-Website-UI-Design-Template-in-Dark-Theme---FREE-Editable----Community-)
+
+Se cambiaron el diseño, la disposición, los colores, la tipografía y el contenido.
