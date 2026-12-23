@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Hero } from './components/Hero';
@@ -65,7 +66,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[var(--bg)] text-[var(--ink)]">
+    <MotionConfig reducedMotion="user">
+    <div className="min-h-screen overflow-x-clip bg-bg text-ink">
       <ScrollProgress />
       <Navbar
         locale={locale}
@@ -78,8 +80,8 @@ export default function App() {
         <Hero locale={locale} />
         <StatementMoment locale={locale} />
         <ProjectsSection locale={locale} onSelectProject={setSelectedProject} />
-        <ExperienceSection locale={locale} />
         <SkillsSection locale={locale} />
+        <ExperienceSection locale={locale} />
       </main>
       <ContactFooter locale={locale} />
 
@@ -98,5 +100,6 @@ export default function App() {
         onSelectProject={setSelectedProject}
       />
     </div>
+    </MotionConfig>
   );
 }

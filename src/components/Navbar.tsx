@@ -14,7 +14,7 @@ interface NavbarProps {
   onOpenPalette: () => void;
 }
 
-const SECTION_IDS = ['proyectos', 'trayectoria', 'stack', 'contacto'] as const;
+const SECTION_IDS = ['proyectos', 'stack', 'trayectoria', 'contacto'] as const;
 
 export function Navbar({
   locale,
@@ -54,8 +54,8 @@ export function Navbar({
 
   const navItems = [
     { id: 'proyectos', href: '#proyectos', label: UI_COPY.nav.projects[locale] },
-    { id: 'trayectoria', href: '#trayectoria', label: UI_COPY.nav.experience[locale] },
     { id: 'stack', href: '#stack', label: UI_COPY.nav.skills[locale] },
+    { id: 'trayectoria', href: '#trayectoria', label: UI_COPY.nav.experience[locale] },
     { id: 'contacto', href: '#contacto', label: UI_COPY.nav.contact[locale] }
   ];
 
@@ -69,28 +69,23 @@ export function Navbar({
       ? 'Cambiar a modo oscuro'
       : 'Switch to dark mode';
 
+  const ghost =
+    'tactile-press inline-flex min-h-10 min-w-10 items-center justify-center rounded-[10px] border border-line bg-surface text-muted hover:border-accent hover:text-ink';
+
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a
-          href="#inicio"
-          className="group flex items-center gap-2.5 text-slate-950 transition-colors hover:text-blue-600 dark:text-slate-100 dark:hover:text-blue-400"
-        >
-          <span className="font-mono-tech inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#0b0d12] text-sm font-semibold text-white shadow-xs transition-transform duration-150 group-hover:scale-105 dark:bg-blue-600">
+    <header className="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <a href="#inicio" className="group flex min-w-0 items-center gap-2.5 text-ink transition-colors hover:text-accent">
+          <span className="font-display inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent text-sm font-bold text-accent-ink transition-transform duration-150 group-hover:scale-105">
             {PROFILE.initials}
           </span>
-          <div className="flex flex-col">
-            <span className="font-display text-sm font-bold leading-tight tracking-tight sm:text-base">
-              {PROFILE.shortName}
-            </span>
-            <span className="font-mono-tech hidden text-[10px] font-medium text-zinc-500 sm:block dark:text-slate-400">
-              DICIS · Full-Stack & Cloud
-            </span>
-          </div>
+          <span className="font-display truncate text-sm font-bold tracking-tight sm:text-base">
+            {PROFILE.shortName}
+          </span>
         </a>
 
         <nav
-          className="hidden items-center gap-1 rounded-full border border-[var(--border)] bg-white/80 p-1 md:flex dark:bg-[#111520]/90"
+          className="hidden items-center gap-1 rounded-full border border-line bg-surface p-1 md:flex"
           aria-label="Navegación principal"
         >
           {navItems.map((item) => {
@@ -102,16 +97,14 @@ export function Navbar({
                 onClick={() => setActiveSection(item.id)}
                 aria-current={active ? 'location' : undefined}
                 className={`relative rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 ${
-                  active
-                    ? 'text-white'
-                    : 'text-zinc-600 hover:text-zinc-950 dark:text-slate-300 dark:hover:text-white'
+                  active ? 'text-ink' : 'text-muted hover:text-ink'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="nav-pill"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[#0b0d12] dark:bg-blue-600"
+                    className="absolute inset-0 rounded-full bg-surface-2"
                   />
                 )}
                 <span className="relative z-10">{item.label}</span>
@@ -124,11 +117,11 @@ export function Navbar({
           <button
             type="button"
             onClick={onOpenPalette}
-            className="tactile-press inline-flex min-h-[38px] items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-white px-3 text-xs font-medium text-zinc-600 hover:border-zinc-400 hover:text-zinc-950 dark:bg-[#111520] dark:text-slate-300 dark:hover:border-slate-500 dark:hover:text-white"
+            className={`${ghost} gap-2 px-3 text-xs font-medium`}
             aria-label={locale === 'es' ? 'Abrir buscador rápido (Ctrl+K)' : 'Open command palette (Ctrl+K)'}
           >
-            <Search className="h-3.5 w-3.5 text-zinc-500 dark:text-slate-400" aria-hidden="true" />
-            <kbd className="font-mono-tech rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-700 dark:bg-slate-800 dark:text-slate-200">
+            <Search className="h-3.5 w-3.5" aria-hidden="true" />
+            <kbd className="font-mono-tech rounded bg-surface-2 px-1.5 py-0.5 text-[10px] font-semibold text-ink">
               ⌘K
             </kbd>
           </button>
@@ -139,45 +132,41 @@ export function Navbar({
             aria-label={themeLabel}
             aria-pressed={isDark}
             title={themeLabel}
-            className="tactile-press inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-xl border border-[var(--border-strong)] bg-white text-zinc-700 hover:border-zinc-400 hover:text-zinc-950 dark:bg-[#111520] dark:text-slate-200 dark:hover:border-slate-500 dark:hover:text-white"
+            className={ghost}
           >
-            {isDark ? (
-              <Sun className="h-4 w-4 text-amber-400" aria-hidden="true" />
-            ) : (
-              <Moon className="h-4 w-4" aria-hidden="true" />
-            )}
+            {isDark ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
           </button>
 
           <button
             type="button"
             onClick={onToggleLocale}
-            className="tactile-press font-mono-tech relative inline-flex min-h-[38px] items-center rounded-xl border border-[var(--border-strong)] bg-white p-1 text-[11px] font-semibold dark:bg-[#111520]"
+            className="tactile-press font-mono-tech relative inline-flex min-h-10 items-center rounded-[10px] border border-line bg-surface p-1 text-[11px] font-semibold hover:border-accent"
             aria-label={locale === 'es' ? 'Switch language to English' : 'Cambiar idioma a español'}
           >
             <span
               className={`relative z-10 rounded-lg px-2 py-1 transition-colors ${
-                locale === 'es' ? 'text-white' : 'text-zinc-600 dark:text-slate-300'
+                locale === 'es' ? 'text-accent-ink' : 'text-muted'
               }`}
             >
               {locale === 'es' && (
                 <motion.span
                   layoutId="locale-pill"
                   transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-                  className="absolute inset-0 rounded-lg bg-blue-600"
+                  className="absolute inset-0 rounded-lg bg-accent"
                 />
               )}
               <span className="relative z-10">ES</span>
             </span>
             <span
               className={`relative z-10 rounded-lg px-2 py-1 transition-colors ${
-                locale === 'en' ? 'text-white' : 'text-zinc-600 dark:text-slate-300'
+                locale === 'en' ? 'text-accent-ink' : 'text-muted'
               }`}
             >
               {locale === 'en' && (
                 <motion.span
                   layoutId="locale-pill"
                   transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-                  className="absolute inset-0 rounded-lg bg-blue-600"
+                  className="absolute inset-0 rounded-lg bg-accent"
                 />
               )}
               <span className="relative z-10">EN</span>
@@ -188,7 +177,7 @@ export function Navbar({
             href={cvHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="tactile-press inline-flex min-h-[38px] items-center gap-2 rounded-xl bg-[#0b0d12] px-3.5 text-xs font-semibold text-white hover:bg-blue-600 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-blue-500 dark:hover:text-white"
+            className="tactile-press inline-flex min-h-10 items-center gap-2 rounded-[10px] bg-accent px-3.5 text-xs font-semibold text-accent-ink hover:bg-accent-hover"
           >
             <TechIcon name="PDF" size={16} />
             <span>{UI_COPY.nav.downloadCv[locale]}</span>
@@ -201,19 +190,15 @@ export function Navbar({
             onClick={onToggleTheme}
             aria-label={themeLabel}
             aria-pressed={isDark}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--border-strong)] bg-white text-zinc-700 dark:bg-[#111520] dark:text-slate-100"
+            className={`${ghost} min-h-11 min-w-11`}
           >
-            {isDark ? (
-              <Sun className="h-4 w-4 text-amber-400" aria-hidden="true" />
-            ) : (
-              <Moon className="h-4 w-4" aria-hidden="true" />
-            )}
+            {isDark ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
           </button>
 
           <button
             type="button"
             onClick={onToggleLocale}
-            className="font-mono-tech inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--border-strong)] bg-white px-2.5 text-xs font-semibold text-zinc-800 dark:bg-[#111520] dark:text-slate-100"
+            className={`${ghost} font-mono-tech min-h-11 min-w-11 px-2.5 text-xs font-semibold`}
             aria-label={locale === 'es' ? 'Switch language to English' : 'Cambiar idioma a español'}
           >
             {locale === 'es' ? 'EN' : 'ES'}
@@ -222,7 +207,7 @@ export function Navbar({
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--border-strong)] bg-white text-zinc-900 dark:bg-[#111520] dark:text-slate-100"
+            className={`${ghost} min-h-11 min-w-11`}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? UI_COPY.nav.menuClose[locale] : UI_COPY.nav.menuOpen[locale]}
           >
@@ -232,7 +217,7 @@ export function Navbar({
       </div>
 
       {menuOpen && (
-        <div className="border-t border-[var(--border)] bg-white px-4 py-4 md:hidden dark:bg-[#111520]">
+        <div className="border-t border-line bg-surface px-4 py-4 md:hidden">
           <nav className="flex flex-col gap-1" aria-label="Menú móvil">
             <button
               type="button"
@@ -240,14 +225,14 @@ export function Navbar({
                 setMenuOpen(false);
                 onOpenPalette();
               }}
-              className="mb-1 flex min-h-[44px] items-center justify-between rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3 text-sm font-medium text-zinc-700 hover:text-zinc-950 dark:bg-[#161b28] dark:text-slate-200 dark:hover:text-white"
+              className="mb-1 flex min-h-11 items-center justify-between rounded-[10px] border border-line bg-bg px-3 text-sm font-medium text-muted hover:text-ink"
               aria-label={locale === 'es' ? 'Abrir buscador rápido' : 'Open command palette'}
             >
               <span className="inline-flex items-center gap-2">
-                <Search className="h-4 w-4 text-zinc-500 dark:text-slate-400" aria-hidden="true" />
+                <Search className="h-4 w-4" aria-hidden="true" />
                 <span>{locale === 'es' ? 'Buscar proyectos o CV...' : 'Search projects or Resume...'}</span>
               </span>
-              <kbd className="font-mono-tech rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold text-zinc-600 dark:bg-slate-800 dark:text-slate-300">
+              <kbd className="font-mono-tech rounded bg-surface-2 px-1.5 py-0.5 text-[10px] font-semibold text-ink">
                 ⌘K
               </kbd>
             </button>
@@ -259,7 +244,7 @@ export function Navbar({
                   setActiveSection(item.id);
                   setMenuOpen(false);
                 }}
-                className="flex min-h-[44px] items-center rounded-xl px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
+                className="flex min-h-11 items-center rounded-[10px] px-3 text-sm font-medium text-muted hover:bg-surface-2 hover:text-ink"
               >
                 {item.label}
               </a>
@@ -269,7 +254,7 @@ export function Navbar({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="mt-2 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0b0d12] px-4 text-sm font-semibold text-white dark:bg-blue-600"
+              className="tactile-press mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-accent px-4 text-sm font-semibold text-accent-ink hover:bg-accent-hover"
             >
               <TechIcon name="PDF" size={18} />
               <span>{UI_COPY.nav.downloadCv[locale]}</span>

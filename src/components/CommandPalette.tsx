@@ -75,20 +75,20 @@ export function CommandPalette({
         run: () => jump('#proyectos')
       },
       {
-        id: 'nav-experience',
-        group: locale === 'es' ? 'Navegación' : 'Navigation',
-        label: locale === 'es' ? 'Ir a Trayectoria y Certificaciones' : 'Jump to Experience & Education',
-        hint: '#trayectoria',
-        icon: 'section',
-        run: () => jump('#trayectoria')
-      },
-      {
         id: 'nav-stack',
         group: locale === 'es' ? 'Navegación' : 'Navigation',
         label: locale === 'es' ? 'Ir a Stack Técnico' : 'Jump to Technical Stack',
         hint: '#stack',
         icon: 'section',
         run: () => jump('#stack')
+      },
+      {
+        id: 'nav-experience',
+        group: locale === 'es' ? 'Navegación' : 'Navigation',
+        label: locale === 'es' ? 'Ir a Trayectoria y Certificaciones' : 'Jump to Experience & Education',
+        hint: '#trayectoria',
+        icon: 'section',
+        run: () => jump('#trayectoria')
       },
       {
         id: 'act-demo',
@@ -235,7 +235,7 @@ export function CommandPalette({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.14 }}
           onClick={handleClose}
-          className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/60 px-4 pt-16 backdrop-blur-xs sm:pt-24"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-bg/70 px-4 pt-16 backdrop-blur-sm sm:pt-24"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.97, y: -8 }}
@@ -243,10 +243,10 @@ export function CommandPalette({
             exit={{ opacity: 0, scale: 0.97, y: -8 }}
             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-700/70 bg-[#10131a] text-slate-100 shadow-2xl"
+            className="w-full max-w-xl overflow-hidden rounded-2xl border border-line-strong bg-surface text-ink shadow-2xl"
           >
-            <div className="flex items-center gap-3 border-b border-slate-800 px-4 py-3">
-              <Search className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+            <div className="flex items-center gap-3 border-b border-line px-4 py-3">
+              <Search className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
               <input
                 ref={inputRef}
                 type="text"
@@ -260,13 +260,13 @@ export function CommandPalette({
                     ? 'Buscar proyectos, CV PDF, correo, secciones...'
                     : 'Search projects, Resume PDF, email, sections...'
                 }
-                className="w-full bg-transparent text-sm text-white placeholder:text-slate-400 focus:outline-none"
+                className="w-full bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none"
               />
               <button
                 type="button"
                 onClick={handleClose}
                 aria-label={locale === 'es' ? 'Cerrar buscador' : 'Close command palette'}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-ink"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -274,7 +274,7 @@ export function CommandPalette({
 
             <div className="max-h-80 overflow-y-auto p-2">
               {filtered.length === 0 ? (
-                <p className="px-3 py-6 text-center text-sm text-slate-400">
+                <p className="px-3 py-6 text-center text-sm text-muted">
                   {locale === 'es' ? 'Sin coincidencias.' : 'No matching commands.'}
                 </p>
               ) : (
@@ -288,37 +288,37 @@ export function CommandPalette({
                           onMouseEnter={() => setSelectedIndex(idx)}
                           onClick={item.run}
                           className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
-                            active ? 'bg-blue-600/20 text-white' : 'text-slate-300 hover:bg-slate-800/70'
+                            active ? 'bg-accent/10 text-ink' : 'text-muted hover:bg-surface-2'
                           }`}
                         >
                           <div className="flex min-w-0 items-center gap-3">
-                            {item.icon === 'pdf' && <TechIcon name="PDF" size={18} surface="dark" />}
-                            {item.icon === 'github' && <TechIcon name="GitHub" size={18} surface="dark" />}
-                            {item.icon === 'section' && <Hash className="h-4 w-4 shrink-0 text-blue-400" aria-hidden="true" />}
-                            {item.icon === 'project' && <FileText className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />}
+                            {item.icon === 'pdf' && <TechIcon name="PDF" size={18} />}
+                            {item.icon === 'github' && <TechIcon name="GitHub" size={18} />}
+                            {item.icon === 'section' && <Hash className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />}
+                            {item.icon === 'project' && <FileText className="h-4 w-4 shrink-0 text-accent-2" aria-hidden="true" />}
                             {item.icon === 'action' && (
                               item.id === 'act-email' ? (
-                                <Copy className="h-4 w-4 shrink-0 text-slate-300" aria-hidden="true" />
+                                <Copy className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
                               ) : item.id === 'act-locale' ? (
-                                <Languages className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+                                <Languages className="h-4 w-4 shrink-0 text-accent-2" aria-hidden="true" />
                               ) : item.id === 'act-theme' ? (
                                 theme === 'dark' ? (
-                                  <Sun className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+                                  <Sun className="h-4 w-4 shrink-0 text-accent-2" aria-hidden="true" />
                                 ) : (
-                                  <Moon className="h-4 w-4 shrink-0 text-blue-400" aria-hidden="true" />
+                                  <Moon className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                                 )
                               ) : (
-                                <ArrowUpRight className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+                                <ArrowUpRight className="h-4 w-4 shrink-0 text-accent-2" aria-hidden="true" />
                               )
                             )}
                             <div className="min-w-0">
                               <div className="truncate font-medium">{item.label}</div>
-                              <div className="font-mono-tech truncate text-[11px] text-slate-400">
+                              <div className="font-mono-tech truncate text-[11px] text-muted">
                                 {item.group} · {item.hint}
                               </div>
                             </div>
                           </div>
-                          {active && <CornerDownLeft className="h-3.5 w-3.5 shrink-0 text-blue-400" aria-hidden="true" />}
+                          {active && <CornerDownLeft className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />}
                         </button>
                       </li>
                     );
@@ -327,7 +327,7 @@ export function CommandPalette({
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-slate-800 bg-slate-950/60 px-4 py-2 text-[11px] text-slate-400">
+            <div className="flex items-center justify-between border-t border-line bg-surface-2 px-4 py-2 text-[11px] text-muted">
               <span>↑↓ {locale === 'es' ? 'navegar' : 'navigate'} · ↵ {locale === 'es' ? 'ejecutar' : 'select'}</span>
               <span>ESC {locale === 'es' ? 'cerrar' : 'close'}</span>
             </div>
