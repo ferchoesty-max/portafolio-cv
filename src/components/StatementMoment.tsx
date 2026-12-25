@@ -23,7 +23,7 @@ function HighlightWord({
   progress: MotionValue<number>;
   range: [number, number];
 }) {
-  const opacity = useTransform(progress, range, [0.3, 1]);
+  const opacity = useTransform(progress, range, [0.55, 1]);
   return (
     <motion.span style={{ opacity }} className="mr-[0.25em] inline-block">
       {word}
