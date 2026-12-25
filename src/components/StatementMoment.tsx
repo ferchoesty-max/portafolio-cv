@@ -23,9 +23,9 @@ function HighlightWord({
   progress: MotionValue<number>;
   range: [number, number];
 }) {
-  const opacity = useTransform(progress, range, [0.25, 1]);
+  const opacity = useTransform(progress, range, [0.3, 1]);
   return (
-    <motion.span style={{ opacity }} className="inline-block mr-[0.28em]">
+    <motion.span style={{ opacity }} className="mr-[0.25em] inline-block">
       {word}
     </motion.span>
   );
@@ -43,32 +43,22 @@ export function StatementMoment({ locale }: StatementMomentProps) {
   const ease = [0.22, 1, 0.36, 1] as const;
 
   return (
-    <section
-      id="sobre-mi"
-      aria-label={UI_COPY.about.heading[locale]}
-      className="border-t border-line py-20 sm:py-28"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="sobre-mi" aria-label={UI_COPY.about.heading[locale]} className="py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading eyebrow={UI_COPY.about.eyebrow[locale]} title={UI_COPY.about.heading[locale]} />
 
         <motion.p
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.5, ease }}
-          className="mx-auto mt-8 max-w-3xl text-center text-base leading-relaxed text-muted sm:text-lg"
+          transition={{ duration: 0.6, ease }}
+          className="mt-12 max-w-3xl text-xl leading-relaxed text-muted sm:mt-16 sm:text-2xl"
         >
           {PROFILE.summary[locale]}
         </motion.p>
 
-        <div
-          ref={containerRef}
-          className="bg-dot-grid mt-12 rounded-2xl border border-line bg-surface/60 p-8 sm:p-12"
-        >
-          <p className="font-mono-tech mb-4 text-center text-xs font-semibold tracking-widest text-accent uppercase">
-            {locale === 'es' ? '01 · CRITERIO DE INGENIERÍA' : '01 · ENGINEERING PRINCIPLE'}
-          </p>
-          <p className="font-display mx-auto max-w-4xl text-center text-2xl leading-tight font-bold tracking-tight text-ink sm:text-4xl">
+        <div ref={containerRef} className="mt-16 sm:mt-24">
+          <p className="max-w-5xl text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-ink break-words sm:text-5xl lg:text-6xl">
             {reduceMotion
               ? words.join(' ')
               : words.map((word, index) => {

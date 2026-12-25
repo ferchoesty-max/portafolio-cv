@@ -128,9 +128,9 @@ export function LiveArchitectureCard({ locale }: { locale: Locale }) {
   return (
     <div
       onMouseMove={handleMouseMove}
-      className="spotlight-card bg-obsidian-grid w-full min-w-0 overflow-hidden rounded-2xl border border-line bg-surface p-4 text-ink sm:p-6"
+      className="spotlight-card bg-obsidian-grid w-full min-w-0 overflow-hidden rounded-[28px] bg-surface p-5 text-ink shadow-[0_20px_60px_-30px_rgba(0,0,0,0.45)] ring-1 ring-line/60 sm:p-8"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-2">
         <div className="flex items-center gap-2">
           <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
@@ -141,14 +141,14 @@ export function LiveArchitectureCard({ locale }: { locale: Locale }) {
           </span>
         </div>
 
-        <span className="font-mono-tech inline-flex items-center gap-1.5 rounded-md border border-line bg-bg px-2.5 py-1 text-[11px] font-medium text-muted">
+        <span className="font-mono-tech inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1 text-[11px] font-medium text-muted">
           <ShieldCheck className="h-3.5 w-3.5 text-accent-2" aria-hidden="true" />
           {current.metric[locale]}
         </span>
       </div>
 
       <div
-        className="mt-4 flex flex-wrap gap-1.5 rounded-xl border border-line bg-bg p-1"
+        className="mt-4 flex w-full flex-wrap gap-1 rounded-full bg-surface-2 p-1"
         role="tablist"
         aria-label={locale === 'es' ? 'Vistas de arquitectura' : 'Architecture views'}
       >
@@ -161,15 +161,15 @@ export function LiveArchitectureCard({ locale }: { locale: Locale }) {
               role="tab"
               aria-selected={selected}
               onClick={() => setActiveTab(tab.id)}
-              className={`relative flex-1 rounded-lg px-2.5 py-2 text-xs font-semibold transition-colors ${
-                selected ? 'text-accent-ink' : 'text-muted hover:text-ink'
+              className={`relative flex-1 rounded-full px-3 py-2 text-xs font-medium transition-colors ${
+                selected ? 'text-bg' : 'text-muted hover:text-ink'
               }`}
             >
               {selected && (
                 <motion.span
                   layoutId="arch-tab"
                   transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-lg bg-accent"
+                  className="absolute inset-0 rounded-full bg-ink"
                 />
               )}
               <span className="relative z-10 whitespace-nowrap">{tab.tabLabel[locale]}</span>
@@ -189,13 +189,13 @@ export function LiveArchitectureCard({ locale }: { locale: Locale }) {
         >
           {current.nodes.map((node, idx) => (
             <div key={node.title}>
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-line bg-bg px-4 py-3 transition-colors hover:border-line-strong">
+              <div className="flex items-center justify-between gap-3 rounded-2xl bg-surface-2 px-4 py-3.5">
                 <div className="flex min-w-0 items-center gap-3">
                   <div className="flex shrink-0 items-center -space-x-1.5">
                     {node.icons.map((iconName) => (
                       <span
                         key={iconName}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line-strong bg-surface-2 p-1.5"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-bg p-1.5"
                         title={iconName}
                       >
                         <TechIcon name={iconName} size={18} />
@@ -207,7 +207,7 @@ export function LiveArchitectureCard({ locale }: { locale: Locale }) {
                     <div className="font-mono-tech truncate text-[11px] text-muted">{node.sub}</div>
                   </div>
                 </div>
-                <span className="font-mono-tech shrink-0 rounded border border-line-strong bg-surface-2 px-2 py-0.5 text-[10px] font-semibold text-accent-2">
+                <span className="font-mono-tech shrink-0 rounded-full bg-bg px-2.5 py-0.5 text-[10px] font-semibold text-accent-2">
                   {node.badge}
                 </span>
               </div>
@@ -225,7 +225,7 @@ export function LiveArchitectureCard({ locale }: { locale: Locale }) {
         </motion.div>
       </AnimatePresence>
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 pt-2">
         <span className="font-mono-tech text-[11px] text-muted">
           {current.footerNote[locale]}
         </span>
@@ -233,7 +233,7 @@ export function LiveArchitectureCard({ locale }: { locale: Locale }) {
           href="https://labcontrol-ug-demo.onrender.com/auth-lab-dicis-0"
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-1 text-xs font-semibold text-accent transition-colors hover:text-accent-hover"
+          className="group inline-flex items-center gap-1 text-[15px] font-medium text-accent-2 hover:underline"
         >
           <span>{locale === 'es' ? 'Abrir demo' : 'Open demo'}</span>
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />

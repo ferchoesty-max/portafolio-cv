@@ -36,11 +36,11 @@ export const UI_COPY = {
     ]
   },
   about: {
-    eyebrow: { es: 'SOBRE MÍ', en: 'ABOUT ME' },
+    eyebrow: { es: 'Perfil', en: 'Profile' },
     heading: { es: 'Sobre mí', en: 'About me' }
   },
   projects: {
-    eyebrow: { es: 'PORTAFOLIO DE INGENIERÍA', en: 'ENGINEERING PORTFOLIO' },
+    eyebrow: { es: 'Portafolio de ingeniería', en: 'Engineering portfolio' },
     heading: { es: 'Sistemas construidos y en evolución', en: 'Systems shipped & in active polish' },
     subheading: {
       es: 'Cada tarjeta indica mi rol real, el stack técnico y el estado actual del proyecto.',
@@ -65,19 +65,19 @@ export const UI_COPY = {
     emptyState: { es: 'No hay proyectos en esta categoría.', en: 'No projects match this filter.' }
   },
   experience: {
-    eyebrow: { es: 'TRAYECTORIA Y FORMACIÓN', en: 'EXPERIENCE & EDUCATION' },
+    eyebrow: { es: 'Trayectoria y formación', en: 'Experience & education' },
     heading: { es: 'Experiencia práctica, docencia y base académica', en: 'Hands-on experience, teaching & academics' },
     workTitle: { es: 'Experiencia', en: 'Experience' },
     educationTitle: { es: 'Formación Académica', en: 'Education' },
     certsTitle: { es: 'Certificaciones y Cursos', en: 'Certifications & Training' }
   },
   skills: {
-    eyebrow: { es: 'CAPACIDADES TÉCNICAS', en: 'TECHNICAL CAPABILITIES' },
+    eyebrow: { es: 'Capacidades técnicas', en: 'Technical capabilities' },
     heading: { es: 'Stack de desarrollo, nube y sistemas', en: 'Development, cloud & systems stack' },
     languagesTitle: { es: 'Idiomas', en: 'Languages' }
   },
   contact: {
-    eyebrow: { es: 'CONTACTO DIRECTO', en: 'DIRECT CONTACT' },
+    eyebrow: { es: 'Contacto directo', en: 'Direct contact' },
     heading: {
       es: '¿Buscas talento Jr. Full-Stack o practicante de ingeniería?',
       en: 'Looking for a Software Engineering intern or Jr. Full-Stack developer?'

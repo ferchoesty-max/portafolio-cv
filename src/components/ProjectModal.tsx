@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, CheckCircle2, Lock, QrCode, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Lock, QrCode, X } from 'lucide-react';
 import { UI_COPY } from '../data/copy';
 import { TechIcon } from './TechIcon';
 import type { Locale, Project } from '../types/portfolio';
@@ -36,7 +36,7 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-bg/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -44,17 +44,18 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-line bg-surface p-6 text-ink shadow-2xl sm:p-8"
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[28px] bg-surface p-7 text-ink shadow-2xl ring-1 ring-line/60 sm:p-9"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-line pb-5">
+            <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
-                <span className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-[11px] font-medium text-accent">
+                <span className="inline-flex items-center gap-2 text-sm font-medium text-accent">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
                   {UI_COPY.projects.statusLabels[project.status][locale]}
                 </span>
-                <h3 id="project-modal-title" className="font-display mt-2.5 text-2xl font-bold text-ink">
+                <h3 id="project-modal-title" className="mt-2.5 text-2xl text-ink sm:text-3xl">
                   {project.title}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-ink/80">
+                <p className="mt-1 text-base text-ink">
                   {project.subtitle[locale]}
                 </p>
               </div>
@@ -63,31 +64,31 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
                 type="button"
                 onClick={onClose}
                 aria-label={locale === 'es' ? 'Cerrar detalle del proyecto' : 'Close project details'}
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-line-strong bg-surface-2 text-muted transition-colors hover:border-accent hover:text-ink"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-2 text-muted transition-colors hover:bg-line hover:text-ink"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="mt-5 space-y-5">
-              <div className="rounded-xl border border-line bg-surface-2 p-4">
-                <p className="font-mono-tech text-[11px] font-semibold tracking-wider text-accent uppercase">
+            <div className="mt-7 space-y-7">
+              <div className="rounded-2xl bg-surface-2 p-5">
+                <p className="text-sm text-muted">
                   {UI_COPY.projects.roleLabel[locale]}
                 </p>
-                <p className="mt-1 text-sm font-semibold text-ink">{project.role[locale]}</p>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                <p className="mt-1 text-[15px] font-medium text-ink">{project.role[locale]}</p>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-muted">
                   {project.summary[locale]}
                 </p>
               </div>
 
               <div>
-                <h4 className="font-mono-tech mb-3 text-xs font-semibold tracking-wider text-accent uppercase">
+                <h4 className="mb-3 text-sm font-semibold text-ink">
                   {locale === 'es' ? 'Aspectos clave de ingeniería' : 'Key engineering highlights'}
                 </h4>
                 <ul className="space-y-2.5">
                   {project.highlights[locale].map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-ink/80">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                    <li key={item} className="flex items-start gap-2.5 text-[15px] leading-relaxed text-muted">
+                      <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-muted/50" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -95,13 +96,13 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
               </div>
 
               <div>
-                <h4 className="font-mono-tech mb-3 text-xs font-semibold tracking-wider text-accent uppercase">
+                <h4 className="mb-3 text-sm font-semibold text-ink">
                   {locale === 'es' ? 'Flujo y stack del sistema' : 'System stack & tools'}
                 </h4>
                 <div className="flex flex-wrap items-center gap-2">
                   {project.stack.map((tech, idx) => (
                     <div key={tech} className="flex items-center gap-2">
-                      <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-2 px-3 py-1.5 text-xs font-medium text-ink">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1 text-xs font-medium text-ink">
                         <TechIcon name={tech} size={16} />
                         <span>{tech}</span>
                       </span>
@@ -114,13 +115,13 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
               </div>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-line pt-5">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               {project.demoUrl && (
                 <a
                   href={project.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="tactile-press inline-flex min-h-11 items-center gap-1.5 rounded-[10px] bg-accent px-4 text-xs font-semibold text-accent-ink hover:bg-accent-hover"
+                  className="tactile-press inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-6 text-[15px] font-medium text-accent-ink hover:bg-accent-hover"
                 >
                   <span>{project.demoLabel?.[locale] ?? UI_COPY.projects.demoBtn[locale]}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -132,7 +133,7 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
                   href={project.secondaryDemoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="tactile-press inline-flex min-h-11 items-center gap-1.5 rounded-[10px] border border-line-strong bg-surface px-4 text-xs font-semibold text-ink hover:border-accent"
+                  className="tactile-press inline-flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-6 text-[15px] font-medium text-ink hover:bg-line"
                 >
                   <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{project.secondaryDemoLabel[locale]}</span>
@@ -144,13 +145,13 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
                   href={project.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="tactile-press inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-line-strong bg-surface px-4 text-xs font-semibold text-ink hover:border-accent"
+                  className="tactile-press inline-flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-6 text-[15px] font-medium text-ink hover:bg-line"
                 >
                   <TechIcon name="GitHub" size={16} />
                   <span>{UI_COPY.projects.repoBtn[locale]}</span>
                 </a>
               ) : (
-                <span className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-surface-2 px-3.5 text-xs text-muted">
+                <span className="inline-flex min-h-10 items-center gap-1.5 text-sm text-muted">
                   <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{UI_COPY.projects.privateRepoNote[locale]}</span>
                 </span>

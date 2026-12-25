@@ -235,7 +235,7 @@ export function CommandPalette({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.14 }}
           onClick={handleClose}
-          className="fixed inset-0 z-50 flex items-start justify-center bg-bg/70 px-4 pt-16 backdrop-blur-sm sm:pt-24"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 px-4 pt-16 backdrop-blur-sm sm:pt-24"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.97, y: -8 }}
@@ -243,9 +243,9 @@ export function CommandPalette({
             exit={{ opacity: 0, scale: 0.97, y: -8 }}
             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl overflow-hidden rounded-2xl border border-line-strong bg-surface text-ink shadow-2xl"
+            className="w-full max-w-xl overflow-hidden rounded-[22px] bg-surface text-ink shadow-[0_40px_120px_-20px_rgba(0,0,0,0.6)] ring-1 ring-line/60"
           >
-            <div className="flex items-center gap-3 border-b border-line px-4 py-3">
+            <div className="flex items-center gap-3 border-b border-line/60 px-4 py-3">
               <Search className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
               <input
                 ref={inputRef}
@@ -288,37 +288,37 @@ export function CommandPalette({
                           onMouseEnter={() => setSelectedIndex(idx)}
                           onClick={item.run}
                           className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
-                            active ? 'bg-accent/10 text-ink' : 'text-muted hover:bg-surface-2'
+                            active ? 'bg-surface-2 text-ink' : 'text-muted hover:bg-surface-2'
                           }`}
                         >
                           <div className="flex min-w-0 items-center gap-3">
                             {item.icon === 'pdf' && <TechIcon name="PDF" size={18} />}
                             {item.icon === 'github' && <TechIcon name="GitHub" size={18} />}
-                            {item.icon === 'section' && <Hash className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />}
-                            {item.icon === 'project' && <FileText className="h-4 w-4 shrink-0 text-accent-2" aria-hidden="true" />}
+                            {item.icon === 'section' && <Hash className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />}
+                            {item.icon === 'project' && <FileText className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />}
                             {item.icon === 'action' && (
                               item.id === 'act-email' ? (
                                 <Copy className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
                               ) : item.id === 'act-locale' ? (
-                                <Languages className="h-4 w-4 shrink-0 text-accent-2" aria-hidden="true" />
+                                <Languages className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
                               ) : item.id === 'act-theme' ? (
                                 theme === 'dark' ? (
-                                  <Sun className="h-4 w-4 shrink-0 text-accent-2" aria-hidden="true" />
+                                  <Sun className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
                                 ) : (
-                                  <Moon className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                                  <Moon className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
                                 )
                               ) : (
-                                <ArrowUpRight className="h-4 w-4 shrink-0 text-accent-2" aria-hidden="true" />
+                                <ArrowUpRight className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
                               )
                             )}
                             <div className="min-w-0">
                               <div className="truncate font-medium">{item.label}</div>
-                              <div className="font-mono-tech truncate text-[11px] text-muted">
+                              <div className="truncate text-xs text-muted">
                                 {item.group} · {item.hint}
                               </div>
                             </div>
                           </div>
-                          {active && <CornerDownLeft className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />}
+                          {active && <CornerDownLeft className="h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />}
                         </button>
                       </li>
                     );
@@ -327,7 +327,7 @@ export function CommandPalette({
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-line bg-surface-2 px-4 py-2 text-[11px] text-muted">
+            <div className="flex items-center justify-between border-t border-line/60 px-4 py-2 text-[11px] text-muted">
               <span>↑↓ {locale === 'es' ? 'navegar' : 'navigate'} · ↵ {locale === 'es' ? 'ejecutar' : 'select'}</span>
               <span>ESC {locale === 'es' ? 'cerrar' : 'close'}</span>
             </div>

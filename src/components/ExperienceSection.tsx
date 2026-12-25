@@ -1,7 +1,7 @@
 import { ArrowUpRight, Award, BadgeCheck } from 'lucide-react';
-import { motion } from 'motion/react';
 import { CERTIFICATIONS, EXPERIENCES, PROFILE } from '../data/profile';
 import { UI_COPY } from '../data/copy';
+import { Reveal } from './Reveal';
 import { SectionHeading } from './SectionHeading';
 import { TechIcon } from './TechIcon';
 import type { Locale } from '../types/portfolio';
@@ -10,51 +10,38 @@ interface ExperienceSectionProps {
   locale: Locale;
 }
 
-const ICON_TILE =
-  'inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-line-strong bg-linear-to-b from-surface-2 to-bg text-accent';
-const BTN_GHOST =
-  'tactile-press group inline-flex min-h-10 items-center gap-2 rounded-[10px] border border-line-strong bg-surface px-3.5 text-xs font-semibold text-ink hover:border-accent';
-const FADE = {
-  initial: { opacity: 0, y: 14 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-80px' },
-  transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const }
-};
+const ICON_TILE = 'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-2 text-ink';
+const BTN_SECONDARY =
+  'tactile-press group inline-flex min-h-10 items-center gap-2 rounded-full bg-surface-2 px-4 text-sm font-medium text-ink hover:bg-line';
+const CARD = 'rounded-[28px] bg-surface ring-1 ring-line/60';
 
 export function ExperienceSection({ locale }: ExperienceSectionProps) {
-  const certCount = CERTIFICATIONS.length;
-  const lgFill = (3 - (certCount % 3)) % 3;
-  const smFill = (2 - (certCount % 2)) % 2;
-  const fillerCount = Math.max(lgFill, smFill);
-
   return (
-    <section id="trayectoria" className="border-t border-line py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="trayectoria" className="py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           eyebrow={UI_COPY.experience.eyebrow[locale]}
           title={UI_COPY.experience.heading[locale]}
         />
 
-        <motion.div {...FADE} className="mt-12">
-          <h3 className="font-display text-2xl text-ink">{UI_COPY.experience.workTitle[locale]}</h3>
-          <div className="mt-5 divide-y divide-line rounded-2xl border border-line">
+        <Reveal className="mt-12 sm:mt-16">
+          <h3 className="text-2xl text-ink">{UI_COPY.experience.workTitle[locale]}</h3>
+          <div className={`mt-6 divide-y divide-line/60 ${CARD}`}>
             {EXPERIENCES.map((exp) => (
-              <article key={exp.id} className="min-w-0 p-6 sm:p-8">
+              <article key={exp.id} className="min-w-0 p-7 sm:p-9">
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                   <h4 className="min-w-0 break-words">
-                    <span className="font-semibold text-ink">{exp.role[locale]}</span>
+                    <span className="text-lg font-semibold text-ink">{exp.role[locale]}</span>
                     <span className="text-muted"> / {exp.organization[locale]}</span>
                   </h4>
-                  <span className="font-mono-tech shrink-0 text-[11px] tracking-wider text-muted uppercase">
-                    {exp.period[locale]}
-                  </span>
+                  <span className="shrink-0 text-sm text-muted">{exp.period[locale]}</span>
                 </div>
                 <p className="mt-1 text-xs text-muted">{exp.location}</p>
-                <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
+                <ul className="mt-5 space-y-2.5 text-[15px] leading-relaxed text-muted">
                   {exp.bullets[locale].map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-2.5">
-                      <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                      <span>{bullet}</span>
+                    <li key={bullet} className="flex items-start gap-3">
+                      <span aria-hidden="true" className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-muted/50" />
+                      <span className="min-w-0">{bullet}</span>
                     </li>
                   ))}
                 </ul>
@@ -62,7 +49,7 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
             ))}
           </div>
 
-          <div className="mt-5 flex flex-wrap gap-2.5">
+          <div className="mt-6 flex flex-wrap gap-3">
             {(
               [
                 ['es', locale === 'es' ? 'Currículum (ES)' : 'Resume (Spanish)'],
@@ -74,7 +61,7 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
                 href={PROFILE.cvFiles[lang]}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={BTN_GHOST}
+                className={BTN_SECONDARY}
               >
                 <TechIcon name="PDF" size={16} />
                 <span>{label}</span>
@@ -85,27 +72,23 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
               </a>
             ))}
           </div>
-        </motion.div>
+        </Reveal>
 
-        <motion.div {...FADE} className="mt-14">
-          <h3 className="font-display text-2xl text-ink">{UI_COPY.experience.educationTitle[locale]}</h3>
-          <div className="mt-5 rounded-2xl border border-line bg-surface p-6 sm:p-8">
-            <span className="font-mono-tech text-[11px] tracking-wider text-muted uppercase">
-              {PROFILE.education.period[locale]}
-            </span>
-            <h4 className="font-display mt-2 text-lg font-semibold text-ink">
-              {PROFILE.education.degree[locale]}
-            </h4>
-            <p className="mt-1 text-sm text-ink/80">{PROFILE.education.institution[locale]}</p>
-            <p className="mt-3 text-sm leading-relaxed text-muted">{PROFILE.education.coursework[locale]}</p>
+        <Reveal className="mt-16 sm:mt-20" delay={0.06}>
+          <h3 className="text-2xl text-ink">{UI_COPY.experience.educationTitle[locale]}</h3>
+          <div className={`mt-6 p-7 sm:p-9 ${CARD}`}>
+            <span className="text-sm text-muted">{PROFILE.education.period[locale]}</span>
+            <h4 className="mt-2 text-lg font-semibold text-ink">{PROFILE.education.degree[locale]}</h4>
+            <p className="mt-1 text-[15px] text-ink/80">{PROFILE.education.institution[locale]}</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-muted">{PROFILE.education.coursework[locale]}</p>
           </div>
-        </motion.div>
+        </Reveal>
 
-        <motion.div {...FADE} className="mt-14">
-          <h3 className="font-display text-2xl text-ink">{UI_COPY.experience.certsTitle[locale]}</h3>
-          <ul className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal className="mt-16 sm:mt-20" delay={0.12}>
+          <h3 className="text-2xl text-ink">{UI_COPY.experience.certsTitle[locale]}</h3>
+          <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {CERTIFICATIONS.map((cert) => (
-              <li key={cert.id} className="min-w-0 bg-bg p-6 transition-colors hover:bg-surface">
+              <li key={cert.id} className={`min-w-0 p-7 ${CARD}`}>
                 <span className={ICON_TILE}>
                   {cert.id === 'aws-cloud' ? (
                     <Award className="h-5 w-5" aria-hidden="true" />
@@ -113,23 +96,14 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
                     <BadgeCheck className="h-5 w-5" aria-hidden="true" />
                   )}
                 </span>
-                <p className="mt-4 text-sm font-semibold text-ink">{cert.title[locale]}</p>
-                <p className="mt-1 text-xs text-muted">{cert.issuer}</p>
-                <p className="font-mono-tech mt-2 text-[11px] tracking-wider text-muted uppercase">
-                  {cert.date[locale]}
-                </p>
-                {cert.detail && <p className="mt-2 text-xs text-muted">{cert.detail[locale]}</p>}
+                <p className="mt-5 text-base font-semibold text-ink">{cert.title[locale]}</p>
+                <p className="mt-1 text-sm text-muted">{cert.issuer}</p>
+                <p className="mt-2 text-sm text-muted">{cert.date[locale]}</p>
+                {cert.detail && <p className="mt-2 text-sm text-muted">{cert.detail[locale]}</p>}
               </li>
             ))}
-            {Array.from({ length: fillerCount }, (_, i) => (
-              <li
-                key={`cert-filler-${i}`}
-                aria-hidden="true"
-                className={`hidden bg-bg ${i < smFill ? 'sm:block' : 'sm:hidden'} ${i < lgFill ? 'lg:block' : 'lg:hidden'}`}
-              />
-            ))}
           </ul>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );

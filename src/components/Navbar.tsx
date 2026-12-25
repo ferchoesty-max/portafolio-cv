@@ -70,11 +70,11 @@ export function Navbar({
       : 'Switch to dark mode';
 
   const ghost =
-    'tactile-press inline-flex min-h-10 min-w-10 items-center justify-center rounded-[10px] border border-line bg-surface text-muted hover:border-accent hover:text-ink';
+    'tactile-press inline-flex min-h-10 min-w-10 items-center justify-center rounded-full text-muted hover:bg-surface-2 hover:text-ink';
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-line/50 bg-bg/70 backdrop-blur-xl backdrop-saturate-150">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <a
           href="#inicio"
           aria-label={PROFILE.shortName}
@@ -89,7 +89,7 @@ export function Navbar({
         </a>
 
         <nav
-          className="hidden items-center gap-1 rounded-full border border-line bg-surface p-1 md:flex"
+          className="hidden items-center gap-1 md:flex"
           aria-label="Navegación principal"
         >
           {navItems.map((item) => {
@@ -100,7 +100,7 @@ export function Navbar({
                 href={item.href}
                 onClick={() => setActiveSection(item.id)}
                 aria-current={active ? 'location' : undefined}
-                className={`relative rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 ${
+                className={`relative rounded-full px-3.5 py-1.5 text-sm transition-colors duration-150 ${
                   active ? 'text-ink' : 'text-muted hover:text-ink'
                 }`}
               >
@@ -108,7 +108,7 @@ export function Navbar({
                   <motion.span
                     layoutId="nav-pill"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-surface-2"
+                    className="absolute inset-0 rounded-full bg-surface-2/60"
                   />
                 )}
                 <span className="relative z-10">{item.label}</span>
@@ -144,33 +144,33 @@ export function Navbar({
           <button
             type="button"
             onClick={onToggleLocale}
-            className="tactile-press font-mono-tech relative inline-flex min-h-10 items-center rounded-[10px] border border-line bg-surface p-1 text-[11px] font-semibold hover:border-accent"
+            className="tactile-press font-mono-tech relative inline-flex min-h-10 items-center rounded-full bg-surface-2 p-1 text-[11px] font-semibold"
             aria-label={locale === 'es' ? 'Switch language to English' : 'Cambiar idioma a español'}
           >
             <span
-              className={`relative z-10 rounded-lg px-2 py-1 transition-colors ${
-                locale === 'es' ? 'text-accent-ink' : 'text-muted'
+              className={`relative z-10 rounded-full px-2 py-1 transition-colors ${
+                locale === 'es' ? 'text-bg' : 'text-muted'
               }`}
             >
               {locale === 'es' && (
                 <motion.span
                   layoutId="locale-pill"
                   transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-                  className="absolute inset-0 rounded-lg bg-accent"
+                  className="absolute inset-0 rounded-full bg-ink"
                 />
               )}
               <span className="relative z-10">ES</span>
             </span>
             <span
-              className={`relative z-10 rounded-lg px-2 py-1 transition-colors ${
-                locale === 'en' ? 'text-accent-ink' : 'text-muted'
+              className={`relative z-10 rounded-full px-2 py-1 transition-colors ${
+                locale === 'en' ? 'text-bg' : 'text-muted'
               }`}
             >
               {locale === 'en' && (
                 <motion.span
                   layoutId="locale-pill"
                   transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-                  className="absolute inset-0 rounded-lg bg-accent"
+                  className="absolute inset-0 rounded-full bg-ink"
                 />
               )}
               <span className="relative z-10">EN</span>
@@ -181,7 +181,7 @@ export function Navbar({
             href={cvHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="tactile-press inline-flex min-h-10 items-center gap-2 rounded-[10px] bg-accent px-3.5 text-xs font-semibold text-accent-ink hover:bg-accent-hover"
+            className="tactile-press inline-flex min-h-10 items-center gap-2 rounded-full bg-surface-2 px-4 text-sm font-medium text-ink hover:bg-line"
           >
             <TechIcon name="PDF" size={16} />
             <span>{UI_COPY.nav.downloadCv[locale]}</span>

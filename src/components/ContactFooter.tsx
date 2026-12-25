@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check, Copy, Mail, MapPin } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { DESIGN_CREDITS, UI_COPY } from '../data/copy';
+import { Reveal } from './Reveal';
 import { TechIcon } from './TechIcon';
 import type { Locale } from '../types/portfolio';
 
@@ -23,11 +24,11 @@ export function ContactFooter({ locale }: ContactFooterProps) {
   };
 
   const primary =
-    'tactile-press inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-accent px-5 text-sm font-semibold text-accent-ink hover:bg-accent-hover';
+    'tactile-press inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-6 text-[15px] font-medium text-accent-ink hover:bg-accent-hover';
   const ghost =
-    'tactile-press inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-line-strong bg-surface px-5 text-sm font-semibold text-ink hover:border-accent';
+    'tactile-press inline-flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-6 text-[15px] font-medium text-ink hover:bg-line';
   const small =
-    'tactile-press inline-flex min-h-10 items-center gap-2 rounded-[10px] border border-line-strong bg-surface px-3.5 text-xs font-semibold text-ink hover:border-accent';
+    'tactile-press inline-flex min-h-10 items-center gap-2 rounded-full bg-surface-2 px-4 text-sm font-medium text-ink hover:bg-line';
   const creditLink = 'underline underline-offset-2 hover:text-ink';
   const navLinks = [
     { href: '#proyectos', label: UI_COPY.nav.projects[locale] },
@@ -37,58 +38,58 @@ export function ContactFooter({ locale }: ContactFooterProps) {
   ];
 
   return (
-    <footer id="contacto" className="border-t border-line bg-bg py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-2xl border border-line bg-surface bg-dot-grid px-6 py-14 text-center sm:px-12 sm:py-20">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-1/2 h-64 w-96 max-w-full -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
-          />
-          <div className="relative">
-            <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-accent text-accent-ink">
-              <Mail className="h-6 w-6" aria-hidden="true" />
-            </span>
-            <p className="font-mono-tech mt-6 text-[11px] uppercase tracking-[0.32em] text-accent">
-              {UI_COPY.contact.eyebrow[locale]}
-            </p>
-            <h2 className="font-display mt-3 text-3xl text-ink sm:text-4xl">{UI_COPY.contact.heading[locale]}</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-muted">{UI_COPY.contact.subheading[locale]}</p>
+    <footer id="contacto" className="bg-bg py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-[32px] bg-surface px-6 py-16 text-center ring-1 ring-line/60 sm:px-12 sm:py-24">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[28rem] max-w-full -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
+            />
+            <div className="relative">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-surface-2 text-ink">
+                <Mail className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <p className="mt-6 text-sm font-semibold text-accent sm:text-base">{UI_COPY.contact.eyebrow[locale]}</p>
+              <h2 className="mx-auto mt-3 max-w-3xl text-4xl text-ink sm:text-6xl">{UI_COPY.contact.heading[locale]}</h2>
+              <p className="mx-auto mt-5 max-w-2xl text-lg text-muted">{UI_COPY.contact.subheading[locale]}</p>
 
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <button type="button" onClick={handleCopyEmail} className={primary}>
-                {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
-                <span>{copied ? UI_COPY.contact.copiedEmail[locale] : UI_COPY.contact.copyEmail[locale]}</span>
-              </button>
-              <a href={`mailto:${PROFILE.email}`} className={ghost}>
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                <span>{UI_COPY.contact.sendEmail[locale]}</span>
-              </a>
-            </div>
+              <div className="mt-10 flex flex-wrap justify-center gap-3">
+                <button type="button" onClick={handleCopyEmail} className={primary}>
+                  {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+                  <span>{copied ? UI_COPY.contact.copiedEmail[locale] : UI_COPY.contact.copyEmail[locale]}</span>
+                </button>
+                <a href={`mailto:${PROFILE.email}`} className={ghost}>
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <span>{UI_COPY.contact.sendEmail[locale]}</span>
+                </a>
+              </div>
 
-            <div className="mt-4 flex flex-wrap justify-center gap-2.5">
-              <a href={PROFILE.cvFiles.es} target="_blank" rel="noopener noreferrer" className={small}>
-                <TechIcon name="PDF" size={16} />
-                <span>{UI_COPY.contact.cvEs[locale]}</span>
-              </a>
-              <a href={PROFILE.cvFiles.en} target="_blank" rel="noopener noreferrer" className={small}>
-                <TechIcon name="PDF" size={16} />
-                <span>{UI_COPY.contact.cvEn[locale]}</span>
-              </a>
-              <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" className={small}>
-                <TechIcon name="GitHub" size={16} />
-                <span>GitHub</span>
-              </a>
+              <div className="mt-5 flex flex-wrap justify-center gap-2.5">
+                <a href={PROFILE.cvFiles.es} target="_blank" rel="noopener noreferrer" className={small}>
+                  <TechIcon name="PDF" size={16} />
+                  <span>{UI_COPY.contact.cvEs[locale]}</span>
+                </a>
+                <a href={PROFILE.cvFiles.en} target="_blank" rel="noopener noreferrer" className={small}>
+                  <TechIcon name="PDF" size={16} />
+                  <span>{UI_COPY.contact.cvEn[locale]}</span>
+                </a>
+                <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" className={small}>
+                  <TechIcon name="GitHub" size={16} />
+                  <span>GitHub</span>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="mt-16 border-t border-line pt-10">
+        <div className="mt-20 border-t border-line/60 pt-10">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <a href="#inicio" className="group flex min-w-0 items-center gap-2.5 text-ink transition-colors hover:text-accent">
-              <span className="font-display inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent text-sm font-bold text-accent-ink">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-semibold text-bg">
                 {PROFILE.initials}
               </span>
-              <span className="font-display truncate text-base font-bold tracking-tight">{PROFILE.shortName}</span>
+              <span className="truncate text-base font-semibold">{PROFILE.shortName}</span>
             </a>
 
             <nav aria-label={locale === 'es' ? 'Enlaces del pie de página' : 'Footer links'}>
@@ -103,21 +104,19 @@ export function ContactFooter({ locale }: ContactFooterProps) {
               </ul>
             </nav>
 
-            <ul className="min-w-0 divide-y divide-line rounded-xl border border-line bg-surface text-sm text-ink">
-              <li className="flex min-w-0 items-center gap-2.5 px-4 py-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+            <ul className="min-w-0 space-y-1 text-sm text-muted">
+              <li className="flex min-w-0 items-center gap-2.5">
+                <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="min-w-0 break-words">{PROFILE.email}</span>
               </li>
-              <li className="flex min-w-0 items-center gap-2.5 px-4 py-2.5">
-                <MapPin className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+              <li className="flex min-w-0 items-center gap-2.5">
+                <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="min-w-0 break-words">{PROFILE.location[locale]}</span>
               </li>
             </ul>
           </div>
 
-          <div className="mt-8 h-px bg-line" />
-
-          <div className="mt-6 flex flex-col gap-6 text-xs text-muted lg:flex-row lg:justify-between">
+          <div className="mt-10 flex flex-col gap-6 text-sm text-muted lg:flex-row lg:justify-between">
             <div className="min-w-0 space-y-1.5 lg:max-w-md">
               <p>
                 © {new Date().getFullYear()} {PROFILE.fullName}
