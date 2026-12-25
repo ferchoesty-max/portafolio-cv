@@ -1,11 +1,12 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Fonts are self-hosted variable fonts; @theme values are emitted as :root variables. */
+/* Fonts are self-hosted variable fonts; @theme values are emitted as :root variables.
+   The stack prefers the Apple system font (San Francisco) on Apple devices and falls back to self-hosted Inter. */
 @theme {
-  --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
-  --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: -apple-system, BlinkMacSystemFont, 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono Variable', Menlo, monospace;
 }
 
 /* Utility colors: bg-surface, text-muted, border-line, bg-accent text-accent-ink, ... */
@@ -69,16 +70,35 @@ body {
   background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
   overflow-x: hidden;
 }
 
-h1,
-h2,
-h3,
-.font-display {
-  font-family: var(--font-display);
+/* In a layer so Tailwind utilities on a heading still win. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  h1 {
+    letter-spacing: -0.035em;
+    line-height: 1.03;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
 }
 
 .font-mono-tech {
