@@ -220,30 +220,34 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'cine-regina-systems',
-    title: 'Cine Regina & Sistemas Embebidos',
+    title: 'Sistema Cine Regina',
     subtitle: {
-      es: 'Base de datos SQLite de 13 tablas, telemetría ESP32 y robótica en Webots',
-      en: '13-table SQLite database, ESP32 telemetry, and Webots autonomous robotics'
+      es: 'Sistema de información web para un cine con Flask, SQLite y JavaScript',
+      en: 'Web information system for a movie theater with Flask, SQLite, and JavaScript'
     },
     role: {
       es: 'Autor principal',
       en: 'Lead Author'
     },
     summary: {
-      es: 'Proyectos de ingeniería en sistemas y datos: esquema relacional con triggers y vistas en SQLite 3 para taquilla de cine, monitor serial IoT en Python/C++ (ESP32 + DHT11) y navegación con splines C² y Lidar.',
-      en: 'Systems and data engineering portfolio: 13-table SQLite 3 cinema schema with triggers and views, real-time ESP32 + Python thermal logger, and C² spline Lidar navigation in Webots.'
+      es: 'Proyecto de la materia Sistemas de Información (UG, DICIS): taquilla con mapa de butacas y boletos con folio, dulcería con descuento automático de inventario, reporte de fallas por sala y panel gerencial con indicadores en tiempo real.',
+      en: 'Built for the Information Systems course (UG, DICIS): ticketing with a seat map and numbered tickets, a concession stand that deducts inventory automatically, per-room incident reports, and a management dashboard with live metrics.'
     },
     highlights: {
       es: [
-        '13 tablas, 7 índices, disparadores de integridad y vistas SQL en Cine Regina',
-        'Control cinemático con evasión de obstáculos Lidar y telemetría IoT exportable a CSV'
+        'Base de datos SQLite normalizada de 14 tablas con llaves foráneas, 7 índices, 2 disparadores y la vista analítica vista_ocupacion_funciones',
+        'Roles de cliente, staff y gerente con contraseñas en hash SHA-256 y tokens HMAC-SHA256 verificados en el servidor',
+        'Arquitectura cliente servidor de tres capas: SPA en JavaScript nativo con Fetch API y API en Flask',
+        'Script que reconstruye la base desde cero y corre 4 pruebas de integridad'
       ],
       en: [
-        '13 relational tables, 7 indexes, integrity triggers, and occupancy views in SQLite 3',
-        'Kinematic differential control with Lidar avoidance and CSV IoT telemetry logging'
+        'Normalized 14-table SQLite database with foreign keys, 7 indexes, 2 triggers, and the vista_ocupacion_funciones analytics view',
+        'Customer, staff, and manager roles with SHA-256 hashed passwords and server-verified HMAC-SHA256 tokens',
+        'Three-tier client-server architecture: vanilla JavaScript SPA with the Fetch API and a Flask API',
+        'Script that rebuilds the database from scratch and runs 4 integrity tests'
       ]
     },
-    stack: ['SQLite 3', 'Python', 'C / C++', 'ESP32', 'Webots', 'Tkinter', 'Matplotlib'],
+    stack: ['SQLite 3', 'Python', 'Flask', 'JavaScript (ES6+)', 'HTML5 / CSS3'],
     status: 'repository',
     categories: ['systems'],
     repoUrl: 'https://github.com/ferchoesty-max/sistema-cine-regina'
